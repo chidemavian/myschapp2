@@ -1,0 +1,120 @@
+
+
+
+
+<div>Enter {{ca}} comments for <span style='color:blue'>{{term}} term {{klass}}{{arm}} {{session}} Session</span></div>
+
+
+<table style="margin-top:0%;margin-bottom:03%;font-size:0.9em;text-align:center" width="100%" class="table  table-bordered" >
+               
+                <tr >
+                    <td >S/N</td>
+                    <td >Name</td>
+                   <td >Comment</td>
+                   <td >Reportsheet Progress</td>
+                </tr>
+               
+                <tbody>
+                {% for student in data %}
+                    <tr>
+                        <td >{{ forloop.counter }}.</td>
+                        <td > <a href="#" style ='font-size:1em' onClick= "commentca({{ student.studentinfo.id  }});">
+                        {{ student.studentinfo.student.surname }} {{ student.studentinfo.student.firstname }} {{ student.studentinfo.student.othername }} </a> </td>
+
+                           <td >  {{student.studentinfo.teacher_comment_mid}}     </td>
+                        
+
+                       <td > <a href="#" onClick= "getprogrss({{ student.studentinfo.id  }});">Reportsheet Progress </a> </td>
+
+                    
+                    
+                    </tr>
+
+                {% endfor %}
+                </tbody>
+            </table>
+        </td>
+    </tr>
+</table>
+
+<div id="comment" title="Enter Comment">
+</div>
+<script type="text/javascript" >
+    $(document).ready(function() {
+        $("#myDialog").hide();
+        $("#comment").hide();
+
+    });
+</script>
+
+<script type="text/javascript" language="javascript">
+    function commentca(vid){
+        
+        var state = vid + ':' + "{{ca}}";
+        // alert(state);
+        var url = "/reportsheet/getstucommentca/";
+        var i = 0;
+        var data='userid='+state;
+        $.ajax({
+            type:"POST",
+            url:url,
+            data:data,
+            success:function(html) {
+                //$("#myDialog").show();
+                $("#comment").html(html);
+                getcomment();
+            }
+        });
+        return false;
+    }
+
+</script>
+
+
+
+<script type="text/javascript" language="javascript">
+    function getprogrss(vid){
+        
+        var state = vid + ':' + "{{ca}}";
+        // alert(state);
+        var url = "/reportsheet/getstuprogress/";
+        var i = 0;
+        var data='userid='+state;
+        $.ajax({
+            type:"POST",
+            url:url,
+            data:data,
+            success:function(html) {
+                //$("#myDialog").show();
+                $("#comment").html(html);
+                getcomment();
+            }
+        });
+        return false;
+    }
+
+</script>
+
+
+
+<script type="text/javascript" language="javascript">
+    function getcomment(){
+        var dialogOpts = {
+            autoOpen:true,
+            modal:true,
+            position: ["center", "middle"],
+            height:"auto",
+            width:"auto",
+            title:"<a>SchApp 8.0 | Home room teacher's Comment</a>" ,
+            closeOnEscape:true,
+            show: true,
+            hide: true,
+            bgiframe: true
+        };
+        $("#comment").dialog(dialogOpts);
+    }
+
+</script>
+</body>
+</html>
+

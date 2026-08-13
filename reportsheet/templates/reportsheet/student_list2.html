@@ -1,0 +1,158 @@
+{% extends 'reportsheet/base_cl.htm' %}
+{% block content %}
+
+
+
+
+        {% if students_list %}
+
+            <input name="submitprint" type= "submit" value="Print Report" onclick = "openrecprint();">
+
+            <div class="printable">
+
+
+
+
+
+            
+
+                <div style="text-align: center; vertical-align: middle;font-weight:bold;">
+                    <td>STUDENT LIST FOR {{ disclass }}&nbsp;{{ disarm }} {{ session }} SESSION</td>
+
+                </div>
+
+        <table style="text-align: center" width="100%" class="table  table-bordered table-hover" id="dataTables-example">
+                          <tr style="font-weight:bold;">
+                                <td >S/N</td>
+                                <td >Name</td>
+                                <td >Adm No</td>
+                                <td >Gender</td>
+
+                           </tr>
+                            {% for student in students_list %}
+                                <tr>
+                                    <td >{{ forloop.counter }}.</td>
+                                    <td >{{ student.student.surname }}  {{ student.student.firstname }} {{ student.student.othername }}</td>
+                                    <td >{{ student.student.admissionno }}</td>
+                                    <td >{{ student.student.gender }}</td>
+                                    
+                                </tr>
+                            {% endfor %}
+                        </table>
+
+
+            </div>
+ <!-- </tr>      -->
+        {% endif %}
+
+    <!-- </table> -->
+
+
+
+
+
+<script language="javascript" type="text/javascript">
+        function openrecprint()
+        {
+            //alert("welcome");
+            $( ".printable" ).print();
+        }
+</script>
+
+
+
+   <script>
+        $(document).ready(function() {
+            var pickerOpts = {
+                //appendText: "mm/dd/yy",
+                //defaultDate: "+5",
+                showOtherMonths: true,
+                changeMonth: true,
+                changeYear: true,
+                dateFormat:"yy-mm-dd"
+                //showButtonPanel: true
+                // showOn: "button"
+            };
+            getclass();
+            getarm();
+
+        });
+    </script>
+
+    <script type="text/javascript" language="javascript">
+        function getclass(){
+            var state = $("#id_session").val() ;
+            //alert(state);
+            var url = "/reportsheet/getclassaff/";
+            var i = 0;
+            var data='userid='+state;
+            $("#id_klass").val('');
+            $("#id_klass").html('');
+            if (state != undefined){
+                $.ajax({
+                    type: "POST",
+                    url: url,
+                    data:data,
+                    success: function(data){
+                        var options = '';
+                        for (i=0; i<data.length; i++){
+                            options += '<option value="' + data[i] +'">' + data[i] + '</option>'
+                        }
+                        $("#id_klass").append(options);
+                    }
+                })
+            }
+        }
+
+    </script>
+    <script type="text/javascript" language="javascript">
+        function getarm(){
+            var state = $("#id_session").val() ;
+            //alert(state);
+            var url = "/reportsheet/getarmaff/";
+            var i = 0;
+            var data='userid='+state;
+            $("#id_arm").val('');
+            $("#id_arm").html('');
+            if (state != undefined){
+                $.ajax({
+                    type: "POST",
+                    url: url,
+                    data:data,
+                    success: function(data){
+                        var options = '';
+                        for (i=0; i<data.length; i++){
+                            options += '<option value="' + data[i] +'">' + data[i] + '</option>'
+                        }
+                        $("#id_arm").append(options);
+
+                    }
+                })
+            }
+        }
+
+    </script>
+
+
+
+
+
+    <script language="javascript" type="text/javascript">
+        function disable(f)
+        {
+            var button = f.elements['submit'];
+            button.value = 'Processing';
+            button.disabled = 'true';
+            return true;
+        }
+    </script>
+
+<!--
+<div style="width: 100%;">
+    <input type="button" value="Print">
+    <em style="text-decoration: infotext; ">Download report as <a href="/students/report/download?format=pdf">pdf</a>&nbsp;
+    or&nbsp;<a href="/students/report/download?format=xls">xls</a>&nbsp;(MS Excel format)</em>
+</div>
+-->
+
+{% endblock %}

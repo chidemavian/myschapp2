@@ -1,0 +1,38 @@
+{% extends 'student/base.htm' %}
+{% block sectionTitle %}Student Registration{% endblock %}
+{% block content %}
+
+
+
+
+<div style="text-align:center">Parent Registration Menu</div>
+
+
+
+
+   <table style="margin-top:0%;margin-bottom:0%;font-size:0.98em;background-color: #ccccc0;color:#000000" width="100%" class="table  table-bordered" id="dataTables-example">
+
+    <tr style="text-align:center;">
+      <td style="background:blue">
+          <a href="/admissions/register/noh/"  style="color:white    ">New</a>
+      </td>
+
+      <td  >
+          <a href="/admissions/register/yess/"  style="color:black">Retrieve</a>
+      </td>      
+    </tr>
+</table>
+
+
+
+
+<form action= "/admissions/register/admissions/" method="POST">
+{% csrf_token %}
+
+{{msg}}
+
+
+<div style = " text-align:left ;">click <button>here</button> to enroll student </div>
+  <input type="hidden" name="email" readonly="readonly" value="{{email}}">
+</form>
+{% endblock %}

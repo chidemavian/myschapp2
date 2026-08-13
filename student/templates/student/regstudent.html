@@ -1,0 +1,374 @@
+{% extends 'student/base.htm' %}
+{% block sectionTitle %}Student Registration{% endblock %}
+{% block content %}
+
+        <form id="form1" action="/admissions/register/new/" method="post" enctype="multipart/form-data" onsubmit="disable(this)">
+
+            {% csrf_token %}
+
+
+
+<table style="margin-top:01%;margin-bottom:0.2%;font-size:0.97em" width="100%" class="table  table-bordered" id="dataTables-example">
+                <tr>
+                    <td colspan="10" style="text-align:center;color:blue;background-color: #ffffff;font-size:14px;">
+                         New Registraion
+                    </td>
+                </tr>
+
+              
+<!--                 <tr >
+                <td colspan="4"  style="background-color:#ffffff;font-size:13px;color:red;width:100%;font-weight:bold;text-decoration:blink;text-align:center" > {{ varerr }}</td>
+                </tr> -->
+
+
+<table style="margin-top:01%;margin-bottom:0.2%;font-size:0.97em" width="100%" class="table  table-bordered" id="dataTables-example">
+                <tr >
+                    <td colspan="4"  style="background-color: #ccccc0;color:#000000;text-align:center;" > Parent Details</td>
+                </tr>
+</table>
+
+<table style="margin-top:0.1%;margin-bottom:0.2%;font-size:0.97em" width="100%" class="table  table-bordered" id="dataTables-example">
+                <tr >
+                    <td > Name</td>
+                    <td>Mr. & Mrs. {{parent.surname}} {{parent.firstname}} {{parent.othername}}</td>
+                    
+                    <!-- <td>Phone</td> -->
+                </tr>
+                <tr>
+                    
+                    <td> Email</td>
+                    <td>{{parent.e_mail}}</td>
+                    <!-- <td>{{parent.firstname}}</td> -->
+                </tr>
+</table>
+
+<table style="margin-top:01%;margin-bottom:0.2%;font-size:0.97em" width="100%" class="table  table-bordered" id="dataTables-example">
+                <tr >
+                    <td colspan="4"  style="background-color: #ccccc0;color:#000000;text-align:center;" > Bio Data</td>
+                </tr>
+
+</table>
+<table style="margin-top:0.1%;margin-bottom:0.2%;font-size:0.97em" width="100%" class="table  table-bordered" id="dataTables-example">
+
+
+                <tr>
+                    <td>{{ form.surname.label_tag }}</td>
+                    <td>{{ form.surname }}&nbsp;{{ form.surname.errors }}</td>
+                    <td>{{ form.firstname.label_tag }}</td>
+                    <td>{{ form.firstname }}&nbsp;{{ form.firstname.errors }}</td>
+                </tr>
+                <tr>
+                    <td>{{ form.othername.label_tag }}</td>
+                    <td>{{ form.othername }}&nbsp;{{ form.othername.errors }}</td>
+                    <td>{{ form.address.label_tag }}</td>
+                    <td>{{ form.address }}&nbsp;{{ form.address.errors }}</td>
+                </tr>
+
+ 
+
+            <tr >
+ 
+             <td><label for="id_gendar">Gender</label></td>
+                <td> 
+                          <select name="gender" id="id_gendar" required >
+
+                        
+                                  <option value="" disabled selected >Select gender</option>
+                                  <option value="Male">Male</option>
+                                  <option value="Female">Female</option>
+
+        
+                         </select>
+                </td>
+
+                    <td>{{ form.birth_date.label_tag }}</td>
+                    <td>{{ form.birth_date }}&nbsp;{{ form.birth_date.errors }}</td>
+
+            </tr>
+
+
+                <tr>
+                    
+                    <td>{{ form.studentpicture.label_tag }}</td>
+                    <td>{{ form.studentpicture }}&nbsp;{{ form.studentpicture.errors }}</td>
+                </tr>
+
+                               
+<table style="margin-top:01%;margin-bottom:0.2%;font-size:0.97em" width="100%" class="table  table-bordered" id="dataTables-example">
+                 <tr>
+
+                    <td colspan="4" class="sectionCaption" style="background-color: #ccccc0;color:#000000;text-align:center;">Academics</td>
+                </tr>
+
+</table>
+<table style="margin-top:0.1%;margin-bottom:0.2%;font-size:0.97em" width="100%" class="table  table-bordered" id="dataTables-example">
+            <tr >
+             <td><label for="id_card">Classroom</label></td>
+                <td> 
+                          <select name="klass" id="id_klass" required >
+
+                         </select>
+
+
+                        <select name="arm" id="id_arm" required >
+
+                         </select>
+                </td>
+
+             <td><label for="id_subgrp">subject group</label></td>
+                <td> 
+                          <select name="subgrp" id="id_subgrp" required >
+
+                         </select>
+                </td>
+
+            </tr>
+                <tr>
+
+                                 <td><label for="id_gendar">Inter House</label></td>
+                <td> 
+                          <select name="house" id="id_house" required >
+
+                        
+                                  <option value="" disabled selected >Select house colour</option>
+                                  <option value="red">Red</option>
+                                  <option value="pink">Pink</option>
+
+        
+                         </select>
+                </td>
+
+             <td><label for="id_subgrp">Day/boarding</label></td>
+                <td> 
+                          <select name="dayboarding" id="id_dayboarding subgrp" required >
+                            <option  value="" disabled selected>Select One</option>
+                            <option value="Day">Day</option>
+                            <option value="Boarding">Boarding</option>
+
+                         </select>
+                </td>
+
+            </tr>
+         <tr>
+                    <td> Session</td>
+                    <td><input type="text" name="admitted_session"  id="id_admitted_session"  value = "{{cur_session}}"></td>
+                    
+
+             <td>{{ form.admissionno.label_tag }}</td>
+             <td>{{ form.admissionno }}<img src="/static/add.png" style="width:15px;height:15px" onclick="admno();"></td>
+         </tr>
+
+</table>
+<table style="margin-top:0.1%;margin-bottom:2.1%;font-size:0.9em" width="100%" class="table  table-bordered" id="dataTables-example">
+ 
+                 <tr>
+                    <td style="text-align: center; vertical-align: middle;"><input name="submit" type="submit" value=":: Register ::"></td>
+                </tr>
+</table>
+
+    <input type="hidden" name="p_email"  id="id_p_email"  value = "{{p_email}}">
+
+</form>
+
+
+    <script>
+    $(document).ready(function() {
+        var pickerOpts = {
+            //appendText: "mm/dd/yy",
+            //defaultDate: "+5",
+            showOtherMonths: true,
+            changeMonth: true,
+            changeYear: true,
+            dateFormat:"yy-mm-dd"
+            //showButtonPanel: true
+            // showOn: "button"
+        };
+        $("#id_birth_date").datepicker(pickerOpts);
+        //$("#id_dateofresum").datepicker(pickerOpts);
+        $("#id_surname").focus();
+        //$("id_birth_date").attr('disable','True');
+
+        // subclass()
+        loadclasslist()
+
+    });
+    </script>
+
+
+
+
+    <script type="text/javascript" language="javascript">
+        function loadclasslist(){
+            var state = $("#id_surname").val();
+            // alert(state);
+            var url = "/admissions/register/loadklass/";
+            var i = 0;
+            var data='userid='+state;
+            $("#id_klass").val('');   
+            $("#id_klass").html('');
+            if (state != undefined){
+                $.ajax({
+                    type: "POST",
+                    url: url,
+                    data:data,
+                    success: function(data){
+                        var options = '';
+                        for (i=0; i<data.length; i++){
+                            options += '<option value="' + data[i] +'">' + data[i] + '</option>'
+                        }
+                        $("#id_klass").append(options);
+                        getarm();
+
+                    }
+                })
+            }
+        }
+
+    </script>
+
+
+    <script type="text/javascript" language="javascript">
+        function getarm(){
+            var state = $("#id_klass").val() ; // i need session to determine my class
+            // alert(state);
+            var url = "/admissions/register/loadarm/";
+            var i = 0;
+            var data='userid='+state;
+            $("#id_arm").val('');   
+            $("#id_arm").html('');
+            if (state != undefined){
+                $.ajax({
+                    type: "POST",
+                    url: url,
+                    data:data,
+                    success: function(data){
+                        var options = '';
+                        for (i=0; i<data.length; i++){
+                            options += '<option value="' + data[i] +'">' + data[i] + '</option>'
+                        }
+                        $("#id_arm").append(options);
+                        getsubgrp();
+
+                    }
+                })
+            }
+        }
+
+    </script>
+
+
+
+        <script type="text/javascript" language="javascript">
+        function getsubgrp(){
+            var state = $("#id_klass").val() + ":"+ $("#id_arm").val() ;
+            // alert(state);
+            var url = "/admissions/register/loadsubgroup/";
+            var i = 0;
+            var data='userid='+state;
+            $("#id_subgrp").val('');   
+            $("#id_subgrp").html('');
+            if (state != undefined){
+                $.ajax({
+                    type: "POST",
+                    url: url,
+                    data:data,
+                    success: function(data){
+                        var options = '';
+                        for (i=0; i<data.length; i++){
+                            options += '<option value="' + data[i] +'">' + data[i] + '</option>'
+                        }
+                        $("#id_subgrp").append(options);
+                    }
+                })
+            }
+        }
+
+    </script>
+
+    <script type="text/javascript" language="javascript">
+        function admno(){
+            var state = $("#id_admitted_session").val() ;
+            //alert(state);
+            var url = "/admissions/admno/";
+            var i = 0;
+            var data='userid='+state;
+            $("#id_admissionno").val('');
+            $("#id_admissionno").html('');
+            if (state != undefined){
+                $.ajax({
+                    type: "POST",
+                    url: url,
+                    data:data,
+                    success: function(data){
+                        var options = data;
+                        $("#id_admissionno").val(options) ;
+                    }
+                })
+            }
+        }
+
+    </script>
+    <script type="text/javascript" >
+        $(document).ready(function() {
+            $("#id_state_of_origin").change(function () {
+                getLGAs();
+            });
+            $("#id_admitted_class").change(function () {
+                subclass();
+            });
+
+            $("#id_klass").change(function () {
+                getarm();
+            });
+
+            $("#id_arm").change(function () {
+                getsubgrp();
+            });
+        });
+    </script>
+    <script type="text/javascript" language="javascript">
+        function subclass(){
+            var state = $("#id_admitted_class").val() ;
+            //alert(state);
+            var p = state.charAt(0).toUpperCase();
+            //alert(p);
+            var url = "/admissions/subclass/";
+            var i = 0;
+            var data='userid='+p;
+            $("#id_subclass").val('');
+            $("#id_subclass").html('');
+            if (state != undefined){
+                $.ajax({
+                    type: "POST",
+                    url: url,
+                    data:data,
+                    success: function(data){
+                        var options = '';
+                        for (i=0; i<data.length; i++){
+                            options += '<option value="' + data[i] +'">' + data[i] + '</option>'
+                        }
+                        $("#id_subclass").append(options);
+                    }
+                })
+            }
+        }
+
+    </script>
+    <script language="javascript" type="text/javascript">
+        function disable(f)
+        {
+            var button = f.elements['submit'];
+            button.value = 'Processing';
+            button.disabled = 'true';
+            return true;
+        }
+    </script>
+
+
+ <script type="text/javascript" language="javascript">
+        $(document).ready(function() {
+            $("#id_surname").focus();
+
+        });
+    </script>
+{% endblock %}

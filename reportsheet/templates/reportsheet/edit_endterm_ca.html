@@ -1,0 +1,120 @@
+
+
+
+
+
+
+   {% for k in getdetails %}
+
+<form  action="/reportsheet/editcas2both/{{ k.name.id }}/" method="POST" onsubmit="disable(this)">
+{% csrf_token %}
+
+
+    <table style="margin-top:0.8%;margin-bottom:0%" class="table  table-bordered" id="dataTables-example">
+                   <td style="text-align:center" >
+                        <img style="width:6em; height: 6em;" src="/media/{{ k.name.academic_rec.student.studentpicture }}" alt="{{ k.studentinfo.fullname  }}">
+                        </td>
+     </table>
+
+
+     <table style="margin-top:0%;margin-bottom:0%;font-size: 0.6em;font-weight:normal;font-family:verdana ;" class="table  table-bordered" id="dataTables-example">
+            <tr>
+                <td style="font-weight:bold;text-align:center"> {{ k.name.academic_rec.student.surname }} {{ k.name.academic_rec.student.firstname }} {{ k.name.academic_rec.student.othername }}</td>
+
+            </tr>
+</table>
+
+
+
+
+     <table style="margin-top:0%;margin-bottom:0%;font-size: 0.6em;font-weight:normal;font-family:verdana ;" class="table  table-bordered" id="dataTables-example">
+               <tr>
+                <td style="font-weight:bold;"> Session </td>
+                <td>{{k.name.academic_rec.admitted_session}}</td>
+           </tr>
+            <tr>
+                <td style="font-weight:bold;"> Term</td>
+                <td>{{k.name.academic_rec.term}} Term ({{ak}})</td>
+            </tr>
+            <tr>
+                <td style="font-weight:bold;">  Classroom</td>
+                <td>{{k.name.academic_rec.admitted_class}}  {{k.name.academic_rec.admitted_arm }}</td>
+            </tr>
+
+
+             <tr>
+
+
+                <td style="font-weight:bold;"> Subject</td>
+                <td>{{k.name.subject }} </td>
+
+            </tr>
+</table>
+
+
+
+
+     <table style="margin-top:0%;margin-bottom:0%;font-size: 0.6em;font-weight:normal;font-family:verdana ;" class="table  table-bordered" id="dataTables-example">
+    <tr>
+        <td style="font-weight: bold;">Mid Term</td>
+
+        {% if k.name.midterm_data.scoreM_0 == '0'  %}
+        <td>
+            <input style="text-align:center" type="number" name="thirdca" size="5" value="{{ k.name.mid_term_score }}" > {{ k.mid.score }}  marks
+        </td>
+
+        {% else %}
+                <td> {{ k.name.mid_term_score }} </td>
+        {% endif %}
+
+    </tr>
+
+            {% for row in k.details %}
+    <tr>
+        <td style="font-weight: bold;">{{ row.assessmentE }}</td>
+        <td><input style="text-align:center" type="number" name="{{ row.assessmentE}}_{{forloop.counter0}}" size="5" value="{{ row.scoreE }}" required>   {{ row.maxscoreE }}  max.
+        </td>
+    </tr>
+            {% endfor %}
+</table>
+
+
+
+
+
+
+
+     <table style="margin-top:0%;margin-bottom:0%;font-size: 0.6em;" class="table  table-bordered" id="dataTables-example">
+
+                <td style="text-align:center;font-weight:normal;font-family:verdana ;">
+
+                    <input  align='center' type="submit" value=" Update " name="submit">
+                </td>
+
+</table>
+
+
+<tr>
+    <input type="hidden" name="report" id="report"  value="{{ ak }}" readonly="readonly">
+    <input type="hidden" name="subject"  value="{{k.name.subject }}" readonly="readonly">
+</tr>
+
+
+
+
+</form>
+
+</body>
+{% endfor %}
+</body>
+</html>
+
+    <script language="javascript" type="text/javascript">
+        function disable(f)
+        {
+            var button = f.elements['submit'];
+            button.value = 'Processing';
+            button.disabled = 'true';
+            return true;
+        }
+    </script>

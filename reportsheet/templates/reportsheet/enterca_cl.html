@@ -1,0 +1,316 @@
+
+
+{% extends 'reportsheet/base_cl.htm' %}
+
+{% block sectionTitle %}{% endblock %}
+
+{% block content %}
+
+            <div class="row">
+                <div class="col-lg-12">
+              <h1 class="page-header"><i class="fa fa-edit fa-1x"></i> Subject Scores</h1>
+                </div>
+                <!-- /.col-lg-12 -->
+            </div>
+
+
+              <table width="100%" class="table  table-bordered " id="dataTables-example">
+        <tr>
+            <td style="text-align:center;color:black;background-color:#ccccc0;font-size:14px;">
+                 STUDENT CONTINUOUS ASSESSMENT
+            </td>
+        </tr>
+
+
+
+
+    <form action="" method="POST">
+        {% csrf_token %}
+
+             <table style="margin-top:0.8%;margin-bottom:0%" class="table  table-bordered" id="dataTables-example">
+        <tr>
+            <td><label >Session</label></td>
+            <td><input type="text" readonly='readonly' id='id_sessions' name="sessions" value="{{session}}"></td>
+
+        </tr>
+
+
+            <tr >
+             <td><label for="id_term">Term</label></td>
+                <td>
+                          <select name="term" id="id_term" required >
+
+                         </select>
+            </tr>
+
+
+            <tr >
+             <td><label for="id_card">Classroom</label></td>
+                <td>
+                          <select name="klass" id="id_klass" required >
+
+                         </select>
+
+
+                        <select name="arm" id="id_arm" required >
+
+                         </select>
+                </td>
+
+            </tr>
+
+
+            <tr >
+             <td><label for="id_subject">Subject</label></td>
+                <td>
+                          <select name="subject" id="id_subject" required >
+
+                         </select>
+            </tr>
+
+
+
+            <tr >
+             <td><label for="id_report">Reportsheet</label></td>
+                <td>
+                          <select name="reporttype" id="id_reporttype" required >
+                         </select>
+            </tr>
+ </table>
+
+        <table width="100%" class="table  table-bordered table-hover" id="dataTables-example">
+            <td  style="text-align: center; vertical-align: middle;">
+                <input type="submit" value=":: View Subject Report ::" name = "submit">
+            </td>
+        </table>
+
+</form>
+
+
+
+
+
+    <td colspan="20"><div class="ca_box"></div></td>
+
+
+
+
+    <!--<div id="regform" style="width: 100%;"></div>-->
+    <script>
+        $(document).ready(function() {
+            var pickerOpts = {
+                //appendText: "mm/dd/yy",
+                //defaultDate: "+5",
+                showOtherMonths: true,
+                changeMonth: true,
+                changeYear: true,
+                dateFormat:"yy-mm-dd"
+            };
+
+            getterm();
+        });
+    </script>
+
+   <script type="text/javascript" >
+        $(document).ready(function() {
+
+            $("#id_subject").change(function () {
+                getrep();
+            });
+            $("#id_arm").change(function () {
+                getsubject();
+            });
+            $("#id_klass").change(function () {
+                getarm();
+            });
+
+            $("#id_reporttype").change(function () {
+                autopost2();
+            });
+            $("#id_term").change(function () {
+                getclass();
+            });
+
+        });
+    </script>
+
+
+
+        <script type="text/javascript" language="javascript">
+        function getterm(){
+            var state = $("#id_sessions").val() ; // i need session to determine my class
+            // alert(state);
+            var url = "/reportsheet/getterm/";
+            var i = 0;
+            var data='userid='+state;
+            $("#id_term").val('');
+            $("#id_term").html('');
+            if (state != undefined){
+                $.ajax({
+                    type: "POST",
+                    url: url,
+                    data:data,
+                    success: function(data){
+                        var options = '';
+                        for (i=0; i<data.length; i++){
+                            options += '<option value="' + data[i] +'">' + data[i] + '</option>'
+                        }
+                        $("#id_term").append(options);
+                        getclass();
+
+                    }
+                })
+            }
+        }
+
+    </script>
+
+
+
+    <script type="text/javascript" language="javascript">
+        function getclass(){
+            var state = $("#id_term").val() ; // i need session to determine my class
+            // alert(state);
+            var url = "/reportsheet/getclass/";
+            var i = 0;
+            var data='userid='+state;
+            $("#id_klass").val('');
+            $("#id_klass").html('');
+            if (state != undefined){
+                $.ajax({
+                    type: "POST",
+                    url: url,
+                    data:data,
+                    success: function(data){
+                        var options = '';
+                        for (i=0; i<data.length; i++){
+                            options += '<option value="' + data[i] +'">' + data[i] + '</option>'
+                        }
+                        $("#id_klass").append(options);
+                        getarm();
+
+                    }
+                })
+            }
+        }
+
+    </script>
+
+    <script type="text/javascript" language="javascript">
+        function getarm(){
+            var state = $("#id_term").val() + ':'+ $("#id_klass").val();
+            // alert(state);
+            var url = "/reportsheet/getarmgrp/";
+            var i = 0;
+            var data='userid='+state;
+            $("#id_arm").val('');
+            $("#id_arm").html('');
+            if (state != undefined){
+                $.ajax({
+                    type: "POST",
+                    url: url,
+                    data:data,
+                    success: function(data){
+                        var options = '';
+                        for (i=0; i<data.length; i++){
+                            options += '<option value="' + data[i] +'">' + data[i] + '</option>'
+                        }
+                        $("#id_arm").append(options);
+                        getsubject();
+
+                    }
+                })
+            }
+        }
+
+    </script>
+
+
+
+    <script type="text/javascript" language="javascript">
+        function getsubject(){
+
+            var state = $("#id_klass").val()+ ':'
+            + $("#id_arm").val() +':'+ $("#id_term").val();
+
+            // alert(state);
+
+            var url = "/reportsheet/getsubject/";
+            var i = 0;
+            var data='userid='+state;
+            $("#id_subject").val('');
+            $("#id_subject").html('');
+            if (state != undefined){
+                $.ajax({
+                    type: "POST",
+                    url: url,
+                    data:data,
+                    success: function(data){
+                        var options = '';
+                        for (i=0; i<data.length; i++){
+                            options += '<option value="' + data[i] +'">' + data[i] + '</option>'
+                        }
+                        $("#id_subject").append(options);
+                        getrep();
+                    }
+                })
+            }
+        }
+
+    </script>
+
+
+
+
+            <script type="text/javascript" language="javascript">
+        function getrep(){
+            var state = $("#id_sessions").val() ; // i need session to determine my class
+            // alert(state);
+            var url = "/reportsheet/getrep/";
+            var i = 0;
+            var data='userid='+state;
+            $("#id_reporttype").val('');
+            $("#id_reporttype").html('');
+            if (state != undefined){
+                $.ajax({
+                    type: "POST",
+                    url: url,
+                    data:data,
+                    success: function(data){
+                        var options = '';
+                        for (i=0; i<data.length; i++){
+                            options += '<option value="' + data[i] +'">' + data[i] + '</option>'
+                        }
+                        $("#id_reporttype").append(options);
+                        autopost2();
+
+                    }
+                })
+            }
+        }
+
+    </script>
+
+    <script type="text/javascript" language="javascript">
+        function autopost2(){
+            var state = $("#id_sessions").val() + ':'+ $("#id_klass").val()+':'+ $("#id_arm").val() +':'+ $("#id_term").val()+':'+ $("#id_subject").val() +':'+ $("#id_reporttype").val();
+            // alert(state);
+
+            var url = "/reportsheet/getstudent/";
+            var i = 0;
+            var data='userid='+state;
+            $.ajax({
+                type:"POST",
+                url:url,
+                data:data,
+                success:function(html) {
+                    $(".ca_box").show();
+                    $(".ca_box").html(html);
+
+                }
+            });
+            return false;
+        }
+    </script>
+
+{% endblock %}

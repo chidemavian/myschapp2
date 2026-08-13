@@ -1,0 +1,68 @@
+
+
+
+<form action="/admissions/changeklassroom/{{vid}}/" method="post">
+    {% csrf_token %}
+
+        <table style="text-align: center;font-size:  0.8em" width="100%" class="table  table-bordered table-hover" id="dataTables-example">
+                          <tr style="font-weight:bold;">
+                                <td >Name</td>
+
+
+
+                                    <td style="text-align: left;text-transform:capitalize; ">
+
+                                    <a href="#" onclick="changekls({{students_list.id}})"> {{ students_list.student.surname }} {{ students_list.student.firstname }} {{ students_list.student.othername }} </a></td>
+
+
+
+                            </tr>
+
+                            <tr>
+                                <td >Current Class</td>
+
+
+                                <td >{{ students_list.admitted_class }} {{ students_list.admitted_arm }}</td>
+
+                           </tr>
+
+                            <tr>
+                                <td >New Arm</td>
+                                    <td >
+                                        <select name="arm">
+                                            {% for student in stream %}
+                                            <option>{{student.room}}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </td>
+
+
+
+                            </tr>
+
+
+
+
+
+                        <input type="hidden" name="current_dept"  value="{{ students_list.admitted_arm }}" readonly="readonly">
+
+        </table>
+<input type="hidden" name="session" id="session"  value="{{ session }}" readonly="readonly">
+
+<input type="hidden" name="klass"  value="{{ klass }}" readonly="readonly">
+<input type="hidden" name="category"  value="{{ P }}" readonly="readonly">
+
+ <table style="margin-top:0%;margin-bottom:0%" class="table  table-bordered table-hover" id="dataTables-example">
+
+                <td style="text-align:center">
+                    <button type='submit'>update</button>
+
+                    <!-- <input  align='center' type="submit" value=" Update " name="submit"> -->
+                </td>
+
+</table>
+
+
+
+</form>
+

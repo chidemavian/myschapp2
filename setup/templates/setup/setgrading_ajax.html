@@ -1,0 +1,41 @@
+
+
+
+
+
+
+<form action="/setup/grading/" method="post" onsubmit="disable(this)" >
+    {% csrf_token %}
+
+<table style="margin-top:0%;margin-bottom:0.2%;font-size:0.6em;text-align:center" width="100%" class="table  table-bordered" id="dataTables-example">
+
+                    <tr style = "font-weight:bold">
+                        <td > boundary</td>
+                        <td >Grade </td>
+                        <td > Remarks </td>
+                    </tr>
+
+                    <tr style = "font-weight:bold">
+                        <td > From <input name='fromm' id='id_fromm' type='text' size='1' required>  
+                             To <input name='tto' type='text' size='2'></td>
+
+                        <td ><input name='grade' type='text' size='1' required> </td>
+                        <td > <input name='remark' type='text' size='14' required> </td>
+                    </tr>
+     
+     <input type= 'hidden' name='domain' id= 'id_dom' value ='{{domain}}'>
+<input type= 'hidden' name='subsection' id='id_subsec' value ='{{subsection}}'>
+<input type= 'hidden' name='section' id='id_sec' value ='{{section}}'>
+</table>
+
+<table style="margin-top:0.2%;margin-bottom:2%;font-size:0.6em" width="100%" class="table  table-bordered" id="dataTables-example">
+           <div class="card-footer">
+            <td >
+              <input class="btn btn-lg btn-success btn-block" name="submit" type= "submit" value="Save">
+            </td>
+          </div>
+
+</table>
+
+
+</form>

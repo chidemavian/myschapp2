@@ -1,0 +1,273 @@
+{% extends "sysadmin/base.htm" %}
+{%block head %}
+    {%block title %}{%endblock%}
+{%endblock %}
+{%block content%}
+
+
+
+        <div  style="background-color:#ccccc0;border:0px solid black;width:100%;height:30%; font-size:12px;color:white;text-align:center;"> <strong>CREATE CLASS TEACHER  </strong> </div>
+        <div  style="color:red;font-family:verdana;font-size:13px;text-decoration:blink;background-color:#ffffff;text-align:center;" > {{varerr}}</div>
+
+
+
+
+
+        <form action="" method="post" name ="main" onsubmit="disable(this)">
+
+         
+{% csrf_token %}
+
+
+
+
+
+<table style="margin-top:0.1%;margin-bottom:0.2%;font-size:0.97em" width="100%" class="table  table-bordered" id="dataTables-example">
+
+
+
+                <tr>
+                    <td>Staff E-mail</td>
+                    <td><input type="email" placeholder ='Enter your E-mail' name="email"  id="id_email" required> </td>
+                </tr> 
+
+
+                
+            <tr >
+ 
+             <td><label for="id_gendar">Classroom</label></td>
+                <td> 
+                          <select name="klass" id="id_klass" required >
+                                  <option value="" disabled selected >Select Class</option>
+
+
+                         </select>
+
+
+                          <select name="arm" id="id_arm" required >
+                                  <option value="" disabled selected >Select Arm</option>
+                         </select>
+                </td>
+            </tr>
+
+             </table >
+
+<table style="margin-top:0.1%;margin-bottom:0.2%;font-size:0.97em" width="100%" class="table  table-bordered" id="dataTables-example">
+                <tr >
+                <td  style="text-align: center; vertical-align: middle;"> 
+                
+                        <input name="submit" type= "submit" value="Create Class Teacher">
+                    
+                </td>
+                </tr>
+            </table>
+        </form>
+
+
+
+
+
+
+<table style="margin-top:0.1%;margin-bottom:0.2%;font-size:0.97em;text-align: center;" width="100%" class="table  table-bordered" id="dataTables-example">
+                    <tr style="text-align: center;">
+                        <td ><strong>S/N</strong></td>
+                        <td ><strong>Manager </strong></td>
+                        <td ><strong>Classroom</strong></td>
+                        <td ><strong> Action</strong></td>
+                    </tr>
+                    {% for pincode in getdetails %}
+
+                        <tr>
+                        <td >  {{ forloop.counter }}. </td>
+                        <td >  {{ pincode.staffrec.surname }}  {{ pincode.staffrec.firstname }}</td>
+                        <td > {{ pincode.room.stream.stream_alias }} {{ pincode.room.room }}</td>
+                        <td >  <a href="#" style="color:blue" onClick= "getdialogtry({{ pincode.id  }});">Remove Teacher</a></td>
+                    {% endfor %}
+                    </tr>
+                </table>
+
+
+
+
+
+
+
+    <div id="myDialog" title="Edit Teacher"></div>
+
+    <script language="javascript" type="text/javascript">
+        function disable(f)
+        {
+            var button = f.elements['submit'];
+            button.value = 'Processing';
+            button.disabled = 'true';
+            return true;
+        }
+    </script>
+
+    <script type="text/javascript" >
+        $(document).ready(function() {
+            $("#myDialog").hide();
+        });
+    </script>
+
+
+
+    <script type="text/javascript" >
+        $(document).ready(function() {
+
+            $("#id_klass").change(function () {
+                getarm();
+            });
+
+            $("#id_arm").change(function () {
+                getsubgrp();
+            });
+        });
+    </script>
+
+
+
+    <script>
+        $(document).ready(function() {
+            $("#id_email").focus();
+            autocomplete();
+            loadclass();
+
+
+        });
+    </script>
+
+
+    <script type="text/javascript" language="javascript">
+        function loadclass(){
+            var state = $("#id_email").val();
+            // alert(state);
+            var url = "/admissions/register/loadklass/";
+            var i = 0;
+            var data='userid='+state;
+            $("#id_klass").val('');   
+            $("#id_klass").html('');
+            if (state != undefined){
+                $.ajax({
+                    type: "POST",
+                    url: url,
+                    data:data,
+                    success: function(data){
+                        var options = '';
+                        for (i=0; i<data.length; i++){
+                            options += '<option value="' + data[i] +'">' + data[i] + '</option>'
+                        }
+                        $("#id_klass").append(options);
+                        getarm();
+
+                    }
+                })
+            }
+        }
+
+    </script>
+
+
+    <script type="text/javascript" language="javascript">
+        function getarm(){
+            var state = $("#id_klass").val() ; // i need session to determine my class
+            // alert(state);
+            var url = "/admissions/register/loadarm/";
+            var i = 0;
+            var data='userid='+state;
+            $("#id_arm").val('');   
+            $("#id_arm").html('');
+            if (state != undefined){
+                $.ajax({
+                    type: "POST",
+                    url: url,
+                    data:data,
+                    success: function(data){
+                        var options = '';
+                        for (i=0; i<data.length; i++){
+                            options += '<option value="' + data[i] +'">' + data[i] + '</option>'
+                        }
+                        $("#id_arm").append(options);
+                    }
+                })
+            }
+        }
+
+    </script>
+
+
+
+
+
+
+    <script type="text/javascript" language="javascript">
+        function getdialogtry(vid){
+            //alert(vid);
+            var state = vid;
+            var url = "/controllers/getteacher/";
+            var i = 0;
+            var data='userid='+state;
+            $.ajax({
+                type:"POST",
+                url:url,
+                data:data,
+                success:function(html) {
+                    //$("#myDialog").show();
+                    $("#myDialog").html(html);
+                    getdialog();
+                }
+            });
+            return false;
+        }
+
+    </script>
+
+
+    <script type="text/javascript" language="javascript">
+        function getdialog(){
+            var dialogOpts = {
+                autoOpen:true,
+                modal:true,
+                position: ["center", "middle"],
+                height:"auto",
+                width:"auto",
+                title:'Delete Homeroom Teacher' ,
+                closeOnEscape:true,
+                show: true,
+                hide: true,
+                bgiframe: true
+            };
+            $("#myDialog").dialog(dialogOpts);
+        }
+
+    </script>
+    
+
+
+    <script type="text/javascript" language="javascript">
+        function autocomplete(){
+            $("#id_email").autocomplete({
+                //minLength: 0
+                source: "/controllers/getuser/",
+                select: function( event, ui ) {
+                    $( "#id_email" ).val( ui.item.email );
+                    return false;
+                }
+            })
+                    .data( "autocomplete" )._renderItem = function( ul, item ) {
+                return $( "<li></li>" )
+                        .data( "item.autocomplete", item )
+                        .append( "<a>" + item.label + "</a>" )
+                        .appendTo( ul );
+            };
+
+        }
+    </script>
+
+
+
+
+
+
+
+{%endblock%}

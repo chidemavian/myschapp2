@@ -1,0 +1,90 @@
+
+
+<!--  -->
+
+<html lang="en">
+<body>
+
+
+{% extends 'welcome1.html' %}
+
+
+{% block content %}
+
+                <div class="row">
+                <div class="col-lg-12">
+                    <h1 class="page-header"><i class="fa fa-book fa-1x"></i> My Results</h1>
+                </div>
+                <!-- /.col-lg-12 -->
+            </div>
+
+
+
+   <table style="margin-top:0%;margin-bottom:01%;font-size:0.8em" width="100%" class="table  table-bordered" id="dataTables-example">
+
+    <tr style="text-align:center;">
+      <td  style="background:blue">
+          <a href="/reportsheet/student/my_results/"  style="color:white">Summary Sheet</a>
+      </td>
+<!--       <td>
+          <a href="/reportsheet/student/my_broadsheet/"  style="color:red">Accummulation
+</a>
+      </td> -->
+    </tr>
+</table>
+
+
+
+<form action = "/reportsheet/student/my_results_page/"  method="post" role="form">
+    {% csrf_token %}
+
+        <table style="margin-top:0.8%;margin-bottom:0%" class="table  table-bordered" id="dataTables-example">
+
+
+
+            <tr >
+
+             <td><label>Session</label></td>
+                <td>
+                          <select name="session" id="id_session" required >
+                                  <option value="{{session}}">{{session}}</option>
+                         </select>
+                </td>
+            </tr>
+
+            <tr >
+             <td><label>Term</label></td>
+                <td>
+                          <select name="term" id="id_term" required >
+
+                            <option value="First">First</option>
+                            <option value="Second">Second</option>
+                            <option value="Third">Third</option>
+
+                         </select>
+                </td>
+            </tr>
+
+
+            <tr >
+                    <td><label>Reportsheet type</label></td>
+                    <td>
+                          <select name="reporttype" id="id_reporttype" required >
+                                  <!-- <option value="Mid term">Mid term </option> -->
+                                  <option value="End term">End term </option>
+                         </select>
+                    </td>
+            </tr>
+
+        </table>
+
+        <table width="100%" class="table  table-bordered table-hover" id="dataTables-example">
+            <td  style="text-align: center; vertical-align: middle;">
+                <input type="submit" value=":: View ::" name = "submit">
+            </td>
+        </table>
+
+</form>
+
+
+{% endblock %}

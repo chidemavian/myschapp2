@@ -1,0 +1,433 @@
+{% extends 'welcome1.html' %}
+{% block content %}
+
+
+
+<body>
+
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <h1 style='font-size:2em' class="page-header"><i class="fa fa-dashboard fa-1x"></i>  {{varuser}}'s   Dashboard</h1>
+                </div>
+                <!-- /.col-lg-12 -->
+            </div>
+            <!-- /.row -->
+
+
+
+            <div class="row">
+
+{% for p in app %}
+
+
+
+            {% if p.app.app == 'CBT 1 (Internal Use)' %}
+                <div class="col-lg-3 col-md-6">
+                    <div class="panel panel-green">
+
+                        <div class="panel-heading">
+                            <div class="row">
+                                <div class="col-xs-3">
+                                    <i class="fa fa-laptop fa-5x"></i>
+                                </div>
+                                <div class="col-xs-9 text-right">
+                                    <div class="huge"></div>
+                                    <div>My CBT</div>
+                                </div>
+                            </div>
+                        </div>
+
+                            <div class="panel-footer">
+                                <a href="/cbt/cbt/exam/">
+                                <span class="pull-left">Multiple Choice</span>
+                                </a>
+                                <span >
+                                <a href="/cbt/take_test/mytheory/">
+                                <span class="pull-right">Theory
+                                </a>
+                                </span>
+                                <div class="clearfix"></div>
+                            </div>
+
+                    </div>
+                </div>
+
+            {% endif %}
+
+
+
+                {% if p.app.app == 'CBT 1 (Internal Use)' %}
+                <a href="/reportsheet/pupil/scripts/">
+                <div class="col-lg-3 col-md-6">
+                    <div class="panel panel-primary">
+                        <div class="panel-heading">
+                            <div class="row">
+                                <div class="col-xs-3">
+                                    <i class="fa fa-envelope fa-5x"></i>
+                                </div>
+                                <div class="col-xs-9 text-right">
+                                    <div class="huge"></div>
+                                    <div>My Scripts</div>
+                                </div>
+                            </div>
+                        </div>
+
+                            <div class="panel-footer">
+                                <span class="pull-left">View Details</span>
+                                <span class="pull-right"><i class="fa fa-arrow-circle-right"></i></span>
+                                <div class="clearfix"></div>
+                            </div>
+
+                    </div>
+                </div>
+                 </a>
+            {% endif %}
+
+
+             {% if p.app.app == 'CBT 1 (Internal Use)' %}
+                <!-- <a href="/reportsheet/sn/pq"> -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="panel panel-wine">
+                        <div class="panel-heading">
+                            <div class="row">
+                                <div class="col-xs-3">
+                                    <i class="fa fa-book fa-5x"></i>
+                                </div>
+                                <div class="col-xs-9 text-right">
+                                    <div class="huge"></div>
+                                    <div>Past Questions</div>
+                                </div>
+                            </div>
+                        </div>
+
+                            <div class="panel-footer">
+                                <a href="/reportsheet/sn/pq">
+                                <span class="pull-left">School Questions</span>
+                                </a>
+
+<!--                                 <a href="/reportsheet/sn/pq">
+                                <span class="pull-left">School</span>
+                                </a> -->
+
+                                <a href="https://schapp.pythonanywhere.com/">
+                                <span class="pull-right">JSCE/SSCE/JAMB</span>
+                                </a>
+                                <div class="clearfix"></div>
+                            </div>
+
+                    </div>
+                </div>
+                 <!-- </a> -->
+            {% endif %}
+
+{% endfor %}
+
+
+
+            {% if pincode.fullname %}
+                 <a href="/reportsheet/student/myassess/">
+                <div class="col-lg-3 col-md-6">
+                    <div class="panel panel-light">
+                        <div class="panel-heading">
+                            <div class="row">
+                                <div class="col-xs-3">
+                                    <i class="fa fa-wrench fa-5x"></i>
+                                </div>
+                                <div class="col-xs-9 text-right">
+                                    <div class="huge"></div>
+                                    <div>My Analytics</div>
+                                </div>
+                            </div>
+                        </div>
+
+                            <div class="panel-footer">
+                                <span class="pull-left">Detailed Subject-Based Report</span>
+                                <span class="pull-right"><i class="fa fa-arrow-circle-right"></i></span>
+                                <div class="clearfix"></div>
+                            </div>
+
+                    </div>
+                </div>
+                 </a>
+            {% endif %}
+
+                        {% if pincode.fullname %}
+                <a href="/reportsheet/student/my_subjects/">
+                <div class="col-lg-3 col-md-6">
+                    <div class="panel panel-purple">
+                        <div class="panel-heading">
+                            <div class="row">
+                                <div class="col-xs-3">
+                                    <i class="fa fa-book fa-5x"></i>
+                                </div>
+                                <div class="col-xs-9 text-right">
+                                    <div class="huge"></div>
+                                    <div>My Subjects</div>
+                                </div>
+                            </div>
+                        </div>
+
+                            <div class="panel-footer">
+                                <span class="pull-left">View Details</span>
+                                <span class="pull-right"><i class="fa fa-arrow-circle-right"></i></span>
+                                <div class="clearfix"></div>
+                            </div>
+
+                    </div>
+                </div>
+                 </a>
+
+                  {% endif %}
+
+
+                  {% if pincode.fullname %}
+                <a href="/reportsheet/student/myassess/">
+                <div class="col-lg-3 col-md-6">
+                    <div class="panel panel-primary">
+                        <div class="panel-heading">
+                            <div class="row">
+                                <div class="col-xs-3">
+                                    <i class="fa fa-envelope fa-5x"></i>
+                                </div>
+                                <div class="col-xs-9 text-right">
+                                    <div class="huge"></div>
+                                    <div>My Assessments</div>
+                                </div>
+                            </div>
+                        </div>
+
+                            <div class="panel-footer">
+                                <span class="pull-left">View Details</span>
+                                <span class="pull-right"><i class="fa fa-arrow-circle-right"></i></span>
+                                <div class="clearfix"></div>
+                            </div>
+
+                    </div>
+                </div>
+                 </a>
+                  {% endif %}
+
+
+{% for p in app %}
+
+
+                {% if p.app.app == 'Reportsheet' %}
+                <div class="col-lg-3 col-md-6">
+                    <div class="panel panel-light">
+                        <div class="panel-heading">
+                            <div class="row">
+                                <div class="col-xs-3">
+                                    <i class="fa fa-edit fa-5x"></i>
+                                </div>
+                                <div class="col-xs-9 text-right">
+                                    <div class="huge"></div>
+                                    <div>My Results</div>
+                                </div>
+                            </div>
+                        </div>
+
+                            <div class="panel-footer">
+                                <a href="/reportsheet/student/my_results/">
+                                <span class="pull-left">Summary Sheet</span>
+                                </a>
+                                <span></span>
+                                <a href="/reportsheet/student/my_results/">
+                                <span class="pull-right">Accummulation</span>
+                                </a>
+                                <div class="clearfix"></div>
+                            </div>
+                    </div>
+                </div>
+ {% endif %}
+
+
+           {% if pincode.fullname %}
+                <a href="/reportsheet/sn/class_notes/">
+                <div class="col-lg-3 col-md-6">
+                    <div class="panel panel-yellow">
+                        <div class="panel-heading">
+                            <div class="row">
+                                <div class="col-xs-3">
+                                    <i class="fa fa-download fa-5x"></i>
+                                </div>
+                                <div class="col-xs-9 text-right">
+                                    <div class="huge"></div>
+                                    <div>My Notes</div>
+                                </div>
+                            </div>
+                        </div>
+
+                            <div class="panel-footer">
+                                <span class="pull-left">Downloadable and in PDF</span>
+                                <span class="pull-right"><i class="fa fa-pdf-right"></i></span>
+                                <div class="clearfix"></div>
+                            </div>
+
+                    </div>
+                </div>
+                 </a>
+            {% endif %}
+{% endfor %}
+
+
+{% for p in app %}
+            {% if p.app.app == 'Student Bill' %}
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="panel panel-yellow">
+                        <div class="panel-heading">
+                            <div class="row">
+                                <div class="col-xs-3">
+                                    <i class="fa fa-money fa-5x"></i>
+                                </div>
+                                <div class="col-xs-9 text-right">
+                                    <div class="huge"></div>
+                                    <div>My Bills</div>
+                                </div>
+                            </div>
+                        </div>
+
+                            <div class="panel-footer">
+                                <a href="/reportsheet/student/mybills/">
+                                <span class="pull-left">Old Biils</span>
+                                </a>
+                                <span></span>
+                                <a href="/reportsheet/student/mybills/">
+                                <span class="pull-right">Current Bill</span>
+                                </a>
+                                <div class="clearfix"></div>
+                            </div>
+                    </div>
+                </div>
+
+            {% endif %}
+
+
+            {% if pincode.fullnamef %}
+                <a href="#">
+                <div class="col-lg-3 col-md-6">
+                    <div class="panel panel-purple">
+                        <div class="panel-heading">
+                            <div class="row">
+                                <div class="col-xs-3">
+                                    <i class="fa fa-list fa-5x"></i>
+                                </div>
+                                <div class="col-xs-9 text-right">
+                                    <div class="huge"></div>
+                                    <div>My </div> <div>Payment History </div>
+                                </div>
+                            </div>
+                        </div>
+
+                            <div class="panel-footer">
+                                <span class="pull-left">View Details</span>
+                                <span class="pull-right"><i class="fa fa-arrow-circle-right"></i></span>
+                                <div class="clearfix"></div>
+                            </div>
+
+                    </div>
+                </div>
+                 </a>
+            {% endif %}
+
+{% endfor %}
+
+
+            {% if pincode.fullnamet or pincode.fathernumbeyrr %}
+                <a href="/reportsheet/student/mystudykit/">
+                <div class="col-lg-3 col-md-6">
+                    <div class="panel panel-wine">
+                        <div class="panel-heading">
+                            <div class="row">
+                                <div class="col-xs-3">
+                                    <i class="fa fa-edit fa-5x"></i>
+                                </div>
+                                <div class="col-xs-9 text-right">
+                                    <div class="huge"></div>
+                                    <div>My Study Kit</div>
+                                </div>
+                            </div>
+                        </div>
+
+                            <div class="panel-footer">
+                                <span class="pull-left">View Details</span>
+                                <span class="pull-right"><i class="fa fa-arrow-circle-right"></i></span>
+                                <div class="clearfix"></div>
+                            </div>
+                    </div>
+                </div>
+                 </a>
+            {% endif %}
+
+
+            {% if pincode.fullname %}
+                <!-- <a href="/reportsheet/student/mycomm/"> -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="panel panel-green">
+                        <div class="panel-heading">
+                            <div class="row">
+                                <div class="col-xs-3">
+                                    <i class="fa fa-comment fa-5x"></i>
+                                </div>
+                                <div class="col-xs-9 text-right">
+                                    <div class="huge"></div>
+                                    <div>My Communications</div>
+                                </div>
+                            </div>
+                        </div>
+
+                            <div class="panel-footer">
+                                <a href="/reportsheet/student/mycomm/">
+                                <span class="pull-left">Assignment</span>
+                                </a>
+                                <span></span>
+                                <a href="#">
+                                <span class="pull-right">Newsletters</span>
+                                </a>
+                                <div class="clearfix"></div>
+                            </div>
+
+                    </div>
+                </div>
+                 <!-- </a> -->
+            {% endif %}
+
+
+             {% if pincode.fullnameut %}
+                <a href="#">
+                <div class="col-lg-3 col-md-6">
+                    <div class="panel panel-purple">
+                        <div class="panel-heading">
+                            <div class="row">
+                                <div class="col-xs-3">
+                                    <i class="fa fa-bus fa-5x"></i>
+                                </div>
+                                <div class="col-xs-9 text-right">
+                                    <div class="huge"></div>
+                                    <div>My Transportation</div>
+                                </div>
+                            </div>
+                        </div>
+
+                            <div class="panel-footer">
+                                <span class="pull-left">View Details</span>
+                                <span class="pull-right"><i class="fa fa-arrow-circle-right"></i></span>
+                                <div class="clearfix"></div>
+                            </div>
+
+                    </div>
+                </div>
+                 </a>
+            {% endif %}
+
+
+            </div>
+             </div>
+                </div>
+
+
+
+</body>
+</html>
+{% endblock %}

@@ -1,0 +1,95 @@
+
+
+
+
+<table style="margin-top:0%;margin-bottom:0%;font-size:0.9em;text-align:left" width="100%" class="table  table-bordered" >
+                    <tr>
+                        <td style="color:blue;">   Student Name  </td>
+                        <td>{{ getdetails.student.surname }} {{ getdetails.student.firstname }} {{ getdetails.student.othername }} </td>
+
+                    </tr>
+                    <tr>
+                        <td style="color:blue;"> Session  </td>
+                        <td>{{ getdetails.student.admitted_session}} </td>
+                    </tr>
+                    <tr>
+
+                        <td style="color:blue;"> Term </td>
+                        <td> {{getdetails.term}} </td>
+                        
+
+                    </tr>
+                    <tr>
+
+                        <td style="color:blue;">
+                            Classroom
+                        </td>
+                        <td>
+                            {{getdetails.admitted_class}}{{getdetails.admitted_arm}}
+                        </td>
+                        
+                    </tr>
+                  <tr style="color:red;">
+                        <td > REPORTSHEET </td>
+                        <td> {{ ca }} </td>
+
+                    </tr>
+
+                    <tr>
+                        <td style="color:blue;"> Teacher's Comment ( {{ca}} )</td>
+                        <td>{{ getdetails.teacher_comment_mid }} </td>
+                    </tr>
+                </table>
+
+
+<table style="margin-top:0%;margin-bottom:0%;font-size:0.9em;text-align:center" width="100%" class="table  table-bordered" >
+    <tr>
+        <td>S/N</td>
+        <td>Subject</td>
+        <td>Score</td>
+        <td>Grade</td>
+        <td>Remarks</td>
+
+    </tr>
+
+    {% for k in subject %}
+    <tr>
+        <td>{{forloop.counter}}.</td>
+
+        <td>{{k.subject}}</td>
+
+
+        <td>{{k.mid_term_score}}</td>
+        <td>{{k.grade_midterm}}</td>
+        <td>{{k.remarks_mid}}</td>
+
+    </tr>
+    {% endfor %}
+
+
+
+
+
+
+
+
+<script>
+    $(document).ready(function() {
+        var pickerOpts = {
+            showOtherMonths: true,
+            changeMonth: true,
+            changeYear: true,
+            dateFormat:"dd-mm-yy"
+        };
+
+        $("#id_coment").focus();
+    });
+</script>
+
+
+
+
+
+
+
+

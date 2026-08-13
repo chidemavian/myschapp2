@@ -1,0 +1,136 @@
+
+
+
+
+<form action="/reportsheet/editcommentprin/{{ getdetails.id }}/" method="post"  onsubmit="disable(this)">
+    {% csrf_token %}
+    
+
+<table style="margin-top:0.8%;margin-bottom:02%;text-align: center;" class="table  table-bordered" id="dataTables-example">
+                    <tr>
+                        <td style="font-weight:bold;color:#000000;background-color:#808080;text-align:center">
+                            Press ESC to close this box
+                        </td>
+                    
+</table>
+<table style="margin-top:0.8%;margin-bottom:02%;text-align: center;" class="table  table-bordered" id="dataTables-example">
+
+
+<tr>                        <td rowspan="4">
+                            <img src="/media/{{ getdetails.student.studentpicture  }}/" alt="" width="100px" height="80px">
+                        </td></tr>
+</table>
+
+<table style="margin-top:0.8%;margin-bottom:02%;text-align: center;" class="table  table-bordered" id="dataTables-example">
+
+                        <tr>
+                        <td style="color:blue;"> Session  </td>
+                        <td> {{ getdetails.student.admitted_session}} </td>
+                    </tr>
+
+                    <tr>
+
+                        <td style="color:blue;">  Term  </td>
+                        <td>  {{getdetails.term}} </td>
+                    </tr>
+
+
+
+                    <tr>
+                        <td style="color:blue;">  Adm. No</td>
+                        <td>  {{ getdetails.student.admissionno }} </td>
+
+
+                    </tr>
+                    <tr>
+                        <td style="color:blue;">    Student Name  </td>
+                        <td > {{ getdetails.student.surname|title }}  {{ getdetails.student.firstname|title }} {{ getdetails.student.othername|title }} </td>
+
+                    </tr>
+
+
+
+                    <tr>
+
+                        <td style="color:blue;">  Classroom </td>
+                        <td>{{getdetails.admitted_class}} {{getdetails.admitted_arm}} </td>
+                
+                    </tr>
+
+                    <tr>
+                        <td style="color:blue;">
+                            Principal's Comment
+                        </td>
+
+                        {% if report_type == 'End term' %}
+                        <td>
+
+                            <textarea id="class_teacher_comment" rows="5" cols="30" name="principal_comment" required>{{ getdetails.principal_comment_end }} </textarea>
+                        </td>
+
+                        {% else %}
+
+                        <td>
+
+                            <textarea id="class_teacher_comment" rows="5" cols="30" name="principal_comment" required>{{ getdetails.principal_comment_mid }}</textarea>
+                        </td>
+
+                        {% endif %}
+                        
+                    </tr>
+
+                    <tr>
+                        <td colspan="3" style="text-align:center;"><input type="submit" value=":: Submit Your Comment ::" name="submit"></td>
+                    </tr>
+                </table>
+
+</tr><input type="hidden" name="report_type" value="{{report_type}}">
+</form>
+
+
+<script type="text/javascript">
+    $(document).ready(function() {
+        $('.error1').hide();
+        $('.submit').click(function(event){
+            var data1=$("#class_teacher_comment").val();
+            var len1=data1.length;
+            //alert(len);
+            if (len1 > 0){
+                $('.error1').hide();
+
+            }
+            else
+            {
+                //alert('Your Comment Cannot be Empty');
+                $("#class_teacher_comment").focus();
+                $('.error1').show();
+                event.preventDefault();
+            }
+
+        });
+    });
+</script>
+<script type="text/javascript" >
+    $(document).ready(function() {
+        $("#class_teacher_comment").keyup(function () {
+            $('.error1').hide();
+        });
+
+    });
+</script>
+
+
+</body>
+</html>
+
+
+
+    <script language="javascript" type="text/javascript">
+        function disable(f)
+        {
+            var button = f.elements['submit'];
+            button.value = 'Processing';
+            button.disabled = 'true';
+            return true;
+        }
+    </script>

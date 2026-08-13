@@ -1,0 +1,512 @@
+
+
+
+
+
+{% extends 'reportsheet/base_cl.htm' %}
+{% block sectionTitle %}{% endblock %}
+{% load humanize %}
+{% block content %}
+
+
+
+
+  <table style="margin-top:2%;margin-bottom:0%" class="table  table-bordered" id="dataTables-example">
+        <tr>
+            <td style="text-align:center;color:black;font-size:1em;background-color:#ccccc0">
+                 SUMMARY SHEET
+            </td>
+        </tr>
+
+    </table>
+
+
+ <input name="submitprint" type= "submit" value="Print Report" onclick = "openrecprint();">
+
+   <div class="printable">
+
+
+
+
+     {% for k in replist %}
+
+
+<div class="summary-sheet">
+    <!-- summary tables/content -->
+
+
+  <table style="margin-top:5%;margin-bottom:0.5%;font-size:0.7em;border:0.001em solid black" width="100%" class="table  table-bordered table" id="dataTables-example">
+    <tr >
+      <td style='border:0px solid black'>
+          <img style="width: 10em; height: 10em;" src="/media/{{k.summary.studentinfo.branch.company.logo_coloured }}" alt="{{ k.academic.fullname }}">
+      </td>
+
+      <td style="border:0px solid black; text-align:center; vertical-align:top;">
+          <div style="display:flex; flex-direction:column; align-items:center; justify-content:center;">
+              <table style="text-align:center;">
+                  <tr>
+                      <td style="letter-spacing:0.02em; border:0em solid black; font-weight:bold; font-family:verdana; font-size:2.5em; text-transform:capitalize;">
+                          {{k.summary.studentinfo.branch.company.name}}
+                      </td>
+                  </tr>
+                  <tr> <td style="font-size:1.5em;">{{k.summary.studentinfo.branch.address}}</td> </tr>
+                  <tr>
+                      <td style="letter-spacing:0.8em; font-size:1.2em; background-color:red; color:white;">
+                          GOVERNMENT APPROVED
+                      </td>
+                  </tr>
+                  <tr>
+                      <td style="font-weight:bold; letter-spacing:1em; font-size:0.8em;">
+                          WAEC & NECO ACCREDITED
+                      </td>
+                  </tr>
+              </table>
+          </div>
+      </td>
+
+
+
+        <td style='border:0px solid black;text-align: right;'>
+          <img style="width: 10em; height: 10em;" src="/media/{{k.summary.studentinfo.student.studentpicture }}" alt="{{ k.academic.fullname  }}">
+      </td>
+
+    </tr>
+  </table>
+
+
+    <div style='font-weight:bold;border:0px solid black;font-size:1em;text-align:center'>
+      <td >THIRD TERM SUMMARY SHEET {{ k.summary.studentinfo.admitted_session }} SESSION
+      </td>
+
+    </div>
+
+
+
+  <div style = "background-image: url(/media/{{k.summary.studentinfo.branch.company.logo_black }});background-repeat:no-repeat; background-size:cover">
+
+    <table style="margin-top:0%;margin-bottom:0%;font-size:0.7em" width="100%" class="table  table-bordered table" id="dataTables-example">
+          <td style="border:0.5px solid black;font-weight:bold;font-size:1mem"> NAME </td>
+          <td style="border:0.5px solid black">  {{ k.summary.studentinfo.student.surname|title}}  {{ k.summary.studentinfo.student.firstname|title}}  {{ k.summary.studentinfo.student.othername|title}} </td>
+          <td style="border:0.5px solid black;font-weight:bold;font-size:k"> STUDENT CODE </td>
+          <td style="border:0.5px solid black">  {{ k.summary.studentinfo.student.admissionno}} </td>
+       <td style='border:0.5px solid black;font-weight:bold'>GENDER</td>
+      <td style="border:0.5px solid black">{{ k.summary.studentinfo.student.gender }}</td>
+    </table>
+
+
+
+
+     <table style="margin-top:0%;margin-bottom:0%;font-size:0.7em" width="100%" class="table  table-bordered table" id="dataTables-example">
+
+
+      <td style='border:0.5px solid black;font-weight:bold' > CLASSROOM</td>
+      <td style="border:0.5px solid black">{{k.summary.studentinfo.admitted_class }}  {{ k.summary.studentinfo.admitted_arm }}</td>
+
+        <td style='border:0.5px solid black;font-weight:bold'> STUDENT AVERAGE</td>
+      <td style="border:0.5px solid black">{{ k.summary.studentinfo.stu_ave_end }}</td>
+
+      <td style='border:0.5px solid black;font-weight:bold'>CLASS AVERAGE</td>
+      <td  style="border:0.5px solid black">{{ k.summary.studentinfo.class_ave_end }}</td>
+
+      </table>
+
+
+
+    <table style="margin-top:0%;margin-bottom:0%;font-size:0.7em" width="100%" class="table  table-bordered table" id="dataTables-example">
+    <td style='border:0.5px solid black;font-weight:bold'>TIMES SCHOOL OPENED</td>
+      <td  style="border:0.5px solid black">{{k.summary.studentinfo.days_open}}</td>
+        <td style='border:0.5px solid black;font-weight:bold'>TIMES PRESENT</td>
+      <td style="border:0.5px solid black">{{k.summary.studentinfo.days_present}}</td>
+         <td style='border:0.5px solid black;font-weight:bold'>TIMES ABSENT</td>
+      <td style="border:0.5px solid black">{{ k.summary.studentinfo.days_absent }}</td>
+    </table>
+
+        <table style="margin-top:0%;margin-bottom:0.5%;font-size:0.7em" width="100%" class="table  table-bordered table" id="dataTables-example">
+
+        <td style='border:0.5px solid black;font-weight:bold'>NEXT SESSION BEGINS</td>
+      <td style="border:0.5px solid black">{{next_term}}</td>
+        <td style='border:0.5px solid black;font-weight:bold'>GRADE</td>
+      <td  style="border:0.5px solid black">{{ k.summary.studentinfo.grade_end }}</td>
+
+        </table>
+
+
+
+      <table style="text-align:center;margin-top:0%;margin-bottom:0%;font-size:0.7em" width="100%" class="table  table-bordered table" id="dataTables-example">
+
+
+    <tr  style="border:0.5px solid black;font-weight:bold">
+                <td style="border:0.5px solid black">S/N</td>
+                <td style="border:0.5px solid black">Subject</td>
+                <td style="border:0.5px solid black">Mid Term (20)</td>
+                <td style="border:0.5px solid black">CA (20)</td>
+                <td style="border:0.5px solid black">Exam (60)</td>
+                <td style="border:0.5px solid black">Term Score (100)</td>
+                <td style="border:0.5px solid black">Grade</td>
+                <td style="border:0.5px solid black">Remark</td>
+
+            </tr>
+            {% for p in k.summary.academic %}
+                <tr style="font-weight:normal;">
+                    <td style="border:0.5px solid black">{{ forloop.counter }}</td>
+                    <td style="border:0.5px solid black;font-weight:bold;text-align:left;font-size:9px;">{{ p.subject }}</td>
+                    <td style="border:0.5px solid black">{{ p.mid_term_score }}</td>
+                    <td style="border:0.5px solid black">{{ p.endterm_data.scoreE_0 }}</td>
+                    <td style="border:0.5px solid black">{{ p.endterm_data.scoreE_1 }}</td>
+                    <td style="border:0.5px solid black">{{ p.term_score }}</td>
+
+                          {% if p.grade == 'F' %}
+                    <td style="border:0.5px solid black;color:red">{{ p.grade_endterm}}</td>
+                            {% else %}
+                    <td style="border:0.5px solid black">{{ p.grade_endterm}}</td>
+                    {% endif %}
+                    <td style="border:0.5px solid black;text-align:left;font-size:9px;">{{ p.remarks_end }}</td>
+
+                </tr>
+
+            {% endfor %}
+            <tr>
+                <td style="border:0.5px solid black"></td>
+                <td style="border:0.5px solid black;text-align:center;font-weight:bold;">Total Score</td>
+                <td style="border:0.5px solid black"></td>
+                <td style="border:0.5px solid black"></td>
+                <td style="border:0.5px solid black"></td>
+                <td style="border:0.5px solid black;font-weight:bold;text-align:center;">{{ k.summary.totalmark }}</td>
+                <td style="border:0.5px solid black"></td>
+                <td style="border:1px solid black"></td>
+            </tr>
+
+        </table>
+
+
+
+
+
+     <table style="text-align:center;margin-top:01%;margin-bottom:0%;font-size:0.7em" width="100%" class="table  table-bordered table" id="dataTables-example">
+
+    <tr >
+    <td style="border:0.01em solid black">
+
+    <table style="text-align:center;margin-top:01%;margin-bottom:01%;bordder-collapse:collapse" width="100%" class="table  table-bordered table">
+
+        <caption Style='text-align:center'><b>AFFECTIVE</b></caption>
+        <tr>
+          <td style="border:0.01em solid black">S/N</td>
+          <td style="border:0.01em solid black">Affective Domain</td>
+          <td style="border:0.01em solid black">Score</td>
+        </tr>
+
+              {% for key, value in k.summary.affective.items %}
+              <tr >
+                <td style="border:0.01em solid black">{{forloop.counter}}.</td>
+                <td style="border:0.01em solid black">{{ key|capfirst }}</td>
+                <td style="border:0.01em solid black" >{{ value }} </td>
+              </tr>
+              {% endfor %}
+    </table>
+        </td>
+
+            <td style="border:0.01em solid black">
+        <table style="text-align:center;margin-top:0%;margin-bottom:0%;font-size:0.9em" width="100%" class="table  table-bordered table">
+
+          <caption Style='text-align:center'><b>SCALE</b></caption>
+                  {% for j in k.summary.getgrading %}
+                    <tr style="border:0.01em solid black">
+                      <td style="border:0.01em solid black">{{ forloop.counter }}. </td>
+                      <td style="border:0.01em solid black">{{ j.start }} - {{ j.end }} </td>
+                      <td style="border:0.01em solid black">{{ j.grade }} </td>
+                      <td style="border:0.01em solid black"> {{ j.remark }}</td>
+                    </tr>
+                  {% endfor %}
+        </table>
+      </td>
+
+   </table>
+
+
+    <table style="color:red;margin-top:0.6%;margin-bottom:2%;color:blue;" width="100%" class="table  table-bordered table" id="dataTables-example">
+      <div style="text-align: center; font-size:0.8em;color:blue;"> Scale: 5 = Excellent      4 = Very Good  3=Good  2 = Average  1 = Needs assistance</div>
+    </table>
+
+
+
+    <table style="margin-top:0.9%;margin-bottom:0%;font-size:0.7em" width="100%" class="table  table-bordered table" id="dataTables-example">
+
+        <td style="border:0.5px solid black;font-weight:bold">Class Teacher's Comment</td>
+        <td style="border:0.5px solid black">{{k.summary.studentinfo.teacher_comment_end}}</td>
+
+    </table>
+    <table style="margin-top:0.1%;margin-bottom:02%;font-size:0.7em" width="100%" class="table  table-bordered table" id="dataTables-example">
+
+        <td style="border:0.5px solid black;font-weight:bold">Principal's Comment & Sign</td>
+        <td  style="border:0.5px solid black">{{k.summary.studentinfo.principal_comment_end}}</td>
+        <td style='border:0.5px solid black;font-weight:bold;text-align:right'>Printed</td>
+        <td  style="border:0.5px solid black">{{date}}</td>
+    </table>
+
+  </div>
+
+
+</div>
+
+
+<div class="cumulative-sheet">
+    <!-- cumulative tables/content -->
+  <table style="margin-top:5%;margin-bottom:0.5%;font-size:0.7em;border:0.001em solid black" width="100%" class="table  table-bordered table" id="dataTables-example">
+    <tr >
+      <td style='border:0px solid black'>
+          <img style="width: 10em; height: 10em;" src="/media/{{k.summary.studentinfo.branch.company.logo_coloured }}" alt="{{ k.academic.fullname }}">
+      </td>
+
+
+
+
+      <td style="border:0px solid black; text-align:center; vertical-align:top;">
+          <div style="display:flex; flex-direction:column; align-items:center; justify-content:center;">
+              <table style="text-align:center;">
+                  <tr>
+                      <td style="letter-spacing:0.02em; border:0em solid black; font-weight:bold; font-family:verdana; font-size:2.5em; text-transform:capitalize;">
+                          {{k.summary.studentinfo.branch.company.name}}
+                      </td>
+                  </tr>
+                  <tr> <td style="font-size:1.5em;">{{k.summary.studentinfo.branch.address}}</td> </tr>
+                  <tr>
+                      <td style="letter-spacing:0.8em; font-size:1.2em; background-color:red; color:white;">
+                          GOVERNMENT APPROVED
+                      </td>
+                  </tr>
+                  <tr>
+                      <td style="font-weight:bold; letter-spacing:1em; font-size:0.8em;">
+                          WAEC & NECO ACCREDITED
+                      </td>
+                  </tr>
+              </table>
+          </div>
+      </td>
+
+
+
+    
+        <td style='border:0px solid black;text-align: right;'>
+          <img style="width: 10em; height: 10em;" src="/media/{{k.summary.studentinfo.student.studentpicture }}" alt="{{ k.studentinfo.student.surname  }}">
+      </td>
+
+    </tr>
+  </table>
+
+
+    <div style='font-weight:bold;border:0px solid black;font-size:1em;text-align:center'>
+      <td >CUMMULATIVE SHEET FOR {{ k.summary.studentinfo.admitted_session }} SESSION
+      </td>
+
+    </div>
+
+
+
+    <div style = "background-image: url(/media/{{k.summary.studentinfo.branch.company.logo_black }});background-repeat:no-repeat; background-size:cover">
+
+
+      <table style="margin-top:0%;margin-bottom:0%;font-size:0.7em" width="100%" class="table  table-bordered table" id="dataTables-example">
+            <td style="border:0.5px solid black;font-weight:bold;font-size:1mem"> NAME </td>
+            <td style="border:0.5px solid black"> {{ k.summary.studentinfo.student.surname|title}} {{ k.summary.studentinfo.student.firstname|title}} {{ k.summary.studentinfo.student.othername|title}} </td>
+            <td style="border:0.5px solid black;font-weight:bold;font-size:k"> STUDENT CODE </td>
+            <td style="border:0.5px solid black">  {{ k.summary.studentinfo.student.admissionno}} </td>
+         <td style='border:0.5px solid black;font-weight:bold'>GENDER</td>
+        <td style="border:0.5px solid black">{{ k.summary.studentinfo.student.gender }}</td>
+      </table>
+
+
+
+
+     <table style="margin-top:0%;margin-bottom:0%;font-size:0.7em" width="100%" class="table  table-bordered table" id="dataTables-example">
+
+
+      <td style='border:0.5px solid black;font-weight:bold' > CLASSROOM</td>
+      <td style="border:0.5px solid black">{{k.summary.studentinfo.admitted_class }}  {{ k.summary.studentinfo.admitted_arm }}</td>
+
+        <td style='border:0.5px solid black;font-weight:bold'> STUDENT ANNUAL AVERAGE </td>
+      <td style="border:0.5px solid black">{{ k.cummulative.an_avg}}</td>
+
+      <td style='border:0.5px solid black;font-weight:bold'>CLASS ANNUAL AVERAGE </td>
+      <td  style="border:0.5px solid black">{{ k.cummulative.annual_class_avg }}</td>
+
+      </table>
+
+
+
+      <table style="margin-top:0%;margin-bottom:0%;font-size:0.7em" width="100%" class="table  table-bordered table" id="dataTables-example">
+      <td style='border:0.5px solid black;font-weight:bold'>TIMES SCHOOL OPENED</td>
+        <td  style="border:0.5px solid black">{{k.cummulative.days_open}}</td>
+          <td style='border:0.5px solid black;font-weight:bold'>TIMES PRESENT</td>
+        <td style="border:0.5px solid black">{{k.cummulative.days_present}}</td>
+           <td style='border:0.5px solid black;font-weight:bold'>TIMES ABSENT</td>
+        <td style="border:0.5px solid black">{{ k.cummulative.days_absent }}</td>
+      </table>
+
+      <table style="margin-top:0%;margin-bottom:0.5%;font-size:0.7em" width="100%" class="table  table-bordered table" id="dataTables-example">
+
+        <td style='border:0.5px solid black;font-weight:bold'>NEXT SESSION BEGINS</td>
+        <td style="border:0.5px solid black">{{next_term}}</td>
+        <td style='border:0.5px solid black;font-weight:bold'>ANNUAL GRADE</td>
+        <td  style="border:0.5px solid black">{{ k.cummulative.an_grade }}</td>
+
+      </table>
+
+
+
+      <table style="text-align:center;margin-top:0%;margin-bottom:0%;font-size:0.7em" width="100%" class="table  table-bordered table" id="dataTables-example">
+
+          <tr  style="border:0.5px solid black;font-weight:bold">
+              <td style="border:0.5px solid black">S/N</td>
+              <td style="border:0.5px solid black">Subject</td>
+              <td style="border:0.5px solid black">First Term <br>100</td>
+              <td style="border:0.5px solid black">Second Term <br>100</td>
+              <td style="border:0.5px solid black">Third Term<br>100</td>
+              <td style="border:0.5px solid black">Annual<br> Average</td>
+              <td style="border:0.5px solid black">Annual<br> Grade</td>
+              <td style="border:0.5px solid black">Remark</td>
+
+          </tr>
+          {% for m in k.cummulative.total %}
+              <tr style="font-weight:normal;">
+                  <td style="border:0.5px solid black">{{ forloop.counter }}</td>
+                  <td style="border:0.5px solid black;font-weight:bold;text-align:left;font-size:9px;">{{ m.subject}}</td>
+                  <td style="border:0.5px solid black">{{ m.first }}</td>
+                  <td style="border:0.5px solid black">{{ m.second }}</td>
+                  <td style="border:0.5px solid black">{{ m.third}}</td>
+                  <td style="border:0.5px solid black">{{ m.annual }}</td>
+                        {% if m.annual_grade == 'F' %}
+                                    <td style="border:0.5px solid black;color:red">{{ m.annual_grade}}</td>
+                          {% else %}
+                                    <td style="border:0.5px solid black">{{ m.annual_grade}}</td>
+                          {% endif %}
+                  <td style="border:0.5px solid black;font-size:9px;">{{ m.annual_grade_remark }}</td>
+
+              </tr>
+
+          {% endfor %}
+          <tr>
+              <td style="border:0.5px solid black"></td>
+              <td style="border:0.5px solid black;text-align:center;font-weight:bold;">Total Score</td>
+
+              {% if k.cummulative.totalfirst == 0 %}
+              <td style="border:0.5px solid black;font-weight:bold;text-align:center;">
+                -</td>
+              {% else %}
+              <td style="border:0.5px solid black;font-weight:bold;text-align:center;">{{ k.cummulative.totalfirst }}</td>
+              {% endif %}
+
+
+              {% if k.cummulative.totalsecond == 0 %}
+              <td style="border:0.5px solid black;font-weight:bold;text-align:center;">
+                -</td>
+              {% else %}
+              <td style="border:0.5px solid black;font-weight:bold;text-align:center;">{{ k.cummulative.totalsecond }}</td>
+              {% endif %}
+
+
+              {% if k.cummulative.totalthird == 0 %}
+              <td style="border:0.5px solid black;font-weight:bold;text-align:center;"> -</td>
+              {% else %}
+              <td style="border:0.5px solid black;font-weight:bold;text-align:center;">{{ k.cummulative.totalthird }}</td>
+              {% endif %}
+
+
+
+              {% if k.cummulative.total_subject_avg == 0 %}
+              <td style="border:0.5px solid black;font-weight:bold;text-align:center;">
+                -</td>
+              {% else %}
+              <td style="border:0.5px solid black;font-weight:bold;text-align:center;">{{ k.cummulative.total_subject_avg }}</td>
+              {% endif %}
+
+
+              <td style="border:0.5px solid black"></td>
+               <td style="border:0.5px solid black"></td>
+
+          </tr>
+
+      </table>
+
+
+
+     <table style="text-align:center;margin-top:0.9%;margin-bottom:0%;font-size:0.9em" width="100%" class="table  table-bordered table" id="dataTables-example">
+        <tr >
+          <td style="border:0.01em solid black">
+            <table style="text-align:center;margin-top:0%;margin-bottom:0%;font-size:0.9em" width="100%" class="table  table-bordered table">
+            <caption Style='text-align:center'><b>SCALE</b></caption>
+                    {% for j in k.summary.getgrading %}
+                      <tr style="border:0.01em solid black">
+                        <td style="border:0.01em solid black">{{ forloop.counter }}. </td>
+                        <td style="border:0.01em solid black">{{ j.start }} - {{ j.end }} </td>
+                        <td style="border:0.01em solid black">{{ j.grade }} </td>
+                        <td style="border:0.01em solid black"> {{ j.remark }}</td>
+                      </tr>
+                    {% endfor %}
+            </table>
+          </td>
+        </tr>
+      </table>
+
+
+
+      <table style="margin-top:0%;margin-bottom:100%;font-size:0.7em" width="100%" class="table  table-bordered table" id="dataTables-example">
+
+          <td style="border:0.5px solid black;font-weight:bold">Principal's Remarks</td>
+          <td  style="border:0.5px solid black">{{ k.cummulative.cummulative_comment}}</td>
+          <td style='border:0.5px solid black;font-weight:bold;text-align:right'>Printed</td>
+          <td  style="border:0.5px solid black">{{date}}</td>
+      </table>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+    <!-- </table> -->
+    <script language="javascript" type="text/javascript">
+        function openrecprint()
+        {
+            //alert("welcome");
+            $( ".printable" ).print();
+        }
+    </script>
+
+
+
+
+
+<!-- Correct place for CSS -->
+<style>
+@media print {
+    /* Force each sheet onto its own page */
+    .summary-sheet {
+        page-break-after: always;
+    }
+    .cumulative-sheet {
+        page-break-after: always;
+    }
+
+    /* Define A4 page size and margins */
+    @page {
+        size: A4;
+        margin: 20mm; /* adjust margins as needed */
+    }
+
+    /* Prevent tables/images from splitting across pages */
+    table, img {
+        page-break-inside: avoid;
+    }
+
+    /* Hide print button when printing */
+    input[name="submitprint"], button {
+        display: none;
+    }
+}
+</style>
+
+{% endblock %}
+

@@ -1,0 +1,97 @@
+{%  load humanize %}
+
+<form id="form1" action="/admissions/withdraw_student/" method="post" enctype="multipart/form-data" onsubmit="disable(this)">
+{% csrf_token %}
+
+
+    <div style="background-color: #ccccc0;color:black;text-align:center;">
+        <td   >BIO DATA</td>
+    </div>
+  <table style="margin-top:0.8%;margin-bottom:0.7%" class="table  table-bordered" id="dataTables-example">
+<tr align='center'>        
+     <td style='border:0px solid black' >
+
+        <img style = "width:8em;height:8em" src ="/static/{{data.studentpicture}}" > </td>
+</tr>
+    <tr>
+        <td><label for="id_surname">Surname</label></td>
+        <td><input id="id_surname" type="text" name="surname" maxlength="75" value="{{ data.surname }}" readonly="readonly" class="loginTxtbox"/></td>
+        <td><label for="id_firstname">First Name</label></td>
+        <td><input id="id_firstname" type="text" name="firstname" maxlength="75" value="{{ data.firstname }}" readonly="readonly" class="loginTxtbox"/></td>
+
+
+    </tr>
+    <tr>
+        <td><label for="id_othername">Other Names</label></td>
+        <td><input id="id_othername" type="text" name="othername" maxlength="75" value="{{ data.othername }}" readonly="readonly" class="loginTxtbox"/></td>
+        <td><label for="id_address">Address</label></td>
+        <td><input id="id_address" maxlength="300" name="address" readonly="readonly" value="{{ data.address }}" class="loginTxtbox"/> </td>
+    </tr>
+    <tr>
+        <td><label for="id_sex">Sex</label></td>
+        <td><input id="id_sex" maxlength="10" name="sex" readonly="readonly" value="{{ data.gender }}" class="loginTxtbox"/> </td>
+        <td><label for="id_birth_date">Date Of Birth</label></td>
+        <td><input id="id_birth_date" readonly="readonly" type="text" name="birth_date" maxlength="12" value="{{ data.birth_date|date:'d/m/Y' }}" class="loginTxtbox"/></td>
+    </tr>
+    <tr>
+ 
+        <td><label for="id_admissionno">Admission No</label></td>
+        <td><input id="id_admissionno" type="text" name="admissionno" maxlength="25"  readonly="readonly" value="{{ data.admissionno }}" class="loginTxtbox"/></td>
+
+    </tr>
+
+
+
+</table>
+
+    <div style="background-color: #ccccc0;color:black;text-align:center;">
+        <td  > Reason For Withdrawal</td>
+    </div>
+  <table style="margin-top:0.8%;margin-bottom:0%" class="table  table-bordered" id="dataTables-example">
+
+    <tr>
+        <td><label for="id_reason">Reason</label></td>
+        <td><textarea id="id_reason" rows="4" cols="20" name="reason" required></textarea> </td>
+
+    </tr>
+       <tr>
+        <td colspan="4" style="text-align: center; vertical-align: middle;"><input name="submit" type="submit" value=":: Withdraw Student ::"></td>
+    </tr>
+    
+
+        <td><input id="id_admissionnoold" type="hidden" name="admissionnoold" maxlength="25"  value="{{ data.admissionno }}" class="loginTxtbox"/></td>
+        <td><input id="id_oldclass" type="hidden" name="oldclass" maxlength="25"  value="{{ data.admitted_class }}" class="loginTxtbox"/></td>
+    
+</table>
+    <script language="javascript" type="text/javascript">
+        function disable(f)
+        {
+            var button = f.elements['submit'];
+            button.value = 'Processing';
+            button.disabled = 'true';
+            return true;
+        }
+    </script>
+<script>
+    $(document).ready(function() {
+        var pickerOpts = {
+            //appendText: "mm/dd/yy",
+            //defaultDate: "+5",
+            showOtherMonths: true,
+            changeMonth: true,
+            changeYear: true,
+            dateFormat:"yy-mm-dd"
+            //showButtonPanel: true
+            // showOn: "button"
+        };
+        $("#id_datewithdrawal").datepicker(pickerOpts);
+        //$("#id_dateofresum").datepicker(pickerOpts);
+        $("#id_reason").focus();
+        //$("id_birth_date").attr('disable','True');
+
+        // getLGAs();
+        // subclass()
+
+    });
+</script>
+</form>

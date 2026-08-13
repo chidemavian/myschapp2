@@ -1,0 +1,50 @@
+  
+
+
+<form action="/controllers/comauto/" method="post">
+    {% csrf_token %}
+  <table style="margin-top:0%;margin-bottom:2%;font-size:0.8em" width="100%" class="table  table-bordered" id="dataTables-example">
+  <tr>
+    <td>Section</td>
+    <td>{{subsection}}</td>
+    
+
+  </tr>  
+
+        <tr>
+
+              <td style='font-weight:bolld'>Range </td>
+                <td> 
+                          <select name="range" id="id_range" required >
+                              {% for rr in range %}
+                                  <option value="{{rr}}">{{rr}}</option>
+                              {% endfor %}
+
+                         </select>
+                </td>
+        </tr>
+
+
+                    <td >Comment </td>
+                    <td><input type="text" name="comment" id="id_comment" required autofocus> </td>
+                </tr>
+            </table>
+
+
+<input type="hidden" name="subsection" value= "{{ subsection }}">
+
+    <table style="margin-top:0%;margin-bottom:2%;font-size:0.8em" width="100%" class="table  table-bordered" id="dataTables-example">
+                <tr>
+                    <td>
+                    <div style='text-align:center'>
+
+                        <input name="submit" type= "submit" value="::Save Comment::">
+                    </div>
+                    </td>
+
+                </tr>
+            </table>
+    </form>
+
+
+

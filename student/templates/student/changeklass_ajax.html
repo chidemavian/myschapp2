@@ -1,0 +1,115 @@
+
+<table width="100%" class="table  table-bordered table-hover" id="dataTables-example">
+        {% if students_list %}
+    <tr>
+            <input name="submitprint" type= "submit" value="Print Report" onclick = "openrecprint();">
+
+            <div class="printable">
+
+
+
+
+        <table style="text-align: center" width="100%" class="table  table-bordered table-hover" id="dataTables-example">
+                          <tr style="font-weight:bold;">
+                                <td >S/N</td>
+                                <td >Name</td>
+                                <td >Current Class</td>
+                                <td >New Class</td>
+                                <td >Status</td>
+
+                           </tr>
+                            {% for student in students_list %}
+                                <tr>
+                                    <td >{{ forloop.counter }}</td>
+                                    <td style="text-align: left;text-transform:capitalize; ">
+
+                                    <a href="#" onclick="changekls({{student.id}})"> {{ student.student.surname }} {{ student.student.firstname }} {{ student.student.othername }} </a></td>
+                                    <td >{{ student.admitted_class }} {{ student.admitted_arm }}</td>
+                                    <td >
+                                        <select>
+
+                                            <option>h</option>
+                                            <option>herte</option>
+
+                                        </select>
+
+                                    </td>
+                                    <td>dfgdf</td>
+                                </tr>
+                            {% endfor %}
+        </table>
+ <table style="margin-top:0%;margin-bottom:0%" class="table  table-bordered table-hover" id="dataTables-example">
+
+                <td style="text-align:center">
+                    <button type='submit'>update</button>
+
+                    <!-- <input  align='center' type="submit" value=" Update " name="submit"> -->
+                </td>
+
+</table>
+            </div>
+ </tr>
+
+ {% else %}
+
+ <div>no students found</div>
+        {% endif %}
+
+    </table>
+
+
+
+<div id="myDialog" title="Enter Assessment Score"></div>
+
+<script type="text/javascript" >
+            $(document).ready(function() {
+                $("#myDialog").hide();
+            });
+</script>
+
+
+
+
+<script >
+    function changekls(vid){
+
+        var state = vid +':'+ $("#id_sessions").val() +':'+  $("#id_klass").val() ;
+        // alert(state)
+        var url = "/admissions/kkkkkk/";
+        var i = 0;
+        var data='userid='+state;
+        $.ajax({
+            type:"POST",
+            url:url,
+            data:data,
+            success:function(html) {
+                //$("#myDialog").show();
+                $("#myDialog").html(html);
+                get_ca_dialog();
+            }
+        });
+        return false;
+    }
+
+</script>
+
+
+
+        <script type="text/javascript" language="javascript">
+            function get_ca_dialog(){
+                var dialogOpts = {
+                    autoOpen:true,
+                    modal:true,
+                    position: ["center", "middle"],
+                    title:"Touch  the x to close" ,
+                    closeOnEscape:true,
+                    width:'Auto',
+                    height:'auto',
+                    show: true,
+                    hide: true,
+                    bgiframe: true
+                };
+                $("#myDialog").dialog(dialogOpts);
+            }
+
+        </script>

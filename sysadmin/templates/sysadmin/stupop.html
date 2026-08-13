@@ -1,0 +1,169 @@
+
+{% extends "sysadmin/base.htm" %}
+
+{%block content%}
+
+
+{% load humanize %}
+
+
+
+
+     <input name="submitprint" type= "submit" value="Print Report" onclick = "openrecprint();">
+
+    <div class="printable">
+
+
+  <table style="margin-top:0%;margin-bottom:0.5%;font-size:0.7em;border:0.001em solid black" width="100%" class="table  table-bordered table" id="dataTables-example">
+    <tr >
+      <td style='border:0px solid black'>
+          <img style="width: 9em; height: 10em;" src="/media/{{company.company.logo_coloured }}" alt="{{ k.studentinfo.fullname }}">
+      </td>
+
+            <td  style="border:0px solid black">
+
+            <table >
+              <span style="letter-spacing:0.02em;border:0em solid black;font-weight:bold;text-align:center;font-family:verdana;font-size:2.5em;">{{company.company.name}}</span>
+            </table>
+
+            <table style="font-weight:bold;margin-top:-0%;margin-bottom:0%">
+                <span style="letter-spacing:0.1em;font-size:1.2em;background-color:rled;color:wuhite">Government Approved</span>
+            </table>
+
+            <table style="font-weight:bold;margin-top:-0%;margin-bottom:0%">
+                <span style="letter-spacing:0.1em;font-size:1.2em;background-color:red;color:white">{{company.address}}</span>
+            </table>
+    </td>
+
+
+    </tr>
+</table>
+
+<div style="margin-top:0.2%;margin-bottom:0%;text-align:center" >Student population for {{term}}  term, {{session}}  session </div>
+
+
+ <table style="margin-top:0%;margin-bottom:25%;font-size:1em;text-align:center;border:0.001em solid black" width="100%" class="table  table-bordered table" id="dataTables-example">
+
+
+<tr style="font-weight:bold">
+<td style="border:0.5px solid black">S/N</td>
+<td style="border:0.5px solid black">Class</td>
+<td style="border:0.5px solid black">Total</td>
+</tr>
+
+
+
+    {% for student in getdetails %}
+        <tr >
+            <td style="border:0.5px solid black">{{ forloop.counter }}.</td>
+
+           <td style="border:0.5px solid black">{{ student.klass }}</td>
+
+          <td  style="border:0.5px solid black">{{ student.total }}</td>
+
+
+        </tr>
+    {% endfor %}
+
+<tr  style="font-weight:bold">
+    <td style="border:0.5px solid black"></td>
+<td style="border:0.5px solid black">Total</td>
+<td style="border:0.5px solid black">{{total}}</td>
+</tr>
+</table>
+
+
+
+
+
+  <table style="margin-top:100%;margin-bottom:5%;font-size:0.7em;border:0.001em solid white" width="100%" class="table  table-bordered table" id="dataTables-example">
+    <tr style ="display:flex; justify-content:center;align-items:center">
+
+
+            <td  style="border:0px solid black">
+
+            <table >
+              <span style="letter-spacing:0.02em;border:0em solid black;font-weight:bold;text-align:center;font-family:verdana;font-size:2.5em;color:red">ADYSYS TECHNOLOGIES  </span>
+            </table>
+
+
+            <table style="margin-top:0%;margin-bottom:0%">
+                <div style="font-weight:bold;text-align:center">Block B6, Eleganza Mall, Opposite VGC, Lekki Lagos</div>
+                    <div style="font-weight:bold;text-align:center">Tell: 08152012771, 09155002685</div>
+                    <div style="font-weight:bold;text-align:center">E-mail: adysystech@gmail.com</div>
+
+            </table>
+        </td>
+    </tr>
+</table>
+
+<table style="font-weight:bold;margin-top:03%;margin-bottom:7%">
+    <div style ="display:flex; justify-content:center;align-items:center;text-align:center">
+    <span style="letter-spacing:0.1em;font-size:1.2em;background-color:#000080;color:white;width:7em;border-radius:0.2em">INVOICE</span>
+</div>
+</table>
+
+<table style="margin-top:7%;margin-bottom:0%">
+    <tr>
+        <div style="display:inline-block"><span style="font-weight:bold;">To:</span> {{company.company.name}}</div>
+        <div  style="float:right;display:inline-block"> <span style="font-weight:bold">Date: </span> {{datte}}</div>
+    </tr>
+</table>
+
+
+ <table style="margin-top:1%;margin-bottom:0%;text-align:center" class="table  table-bordered">
+    <tr style="font-weight:bold ">
+        <td style="border:0.5px solid black">S/N</td>
+        <td style="border:0.5px solid black">Description</td>
+        <td style="border:0.5px solid black">Amount</td>
+    </tr>
+    <tr>
+    	<td style="border:0.5px solid black">1.</td>
+        <td style="border:0.5px solid black">Portal Maintenance for {{term}} term {{session}} Session</td>
+        <td style="border:0.5px solid black">{{amount|intcomma}} </td>
+    </tr>
+    <tr>
+    	<td style="border:0.5px solid black"></td>
+        <td style="text-align:right;font-weight:bold;border:0.5px solid black">TOTAL</td>
+        <td style="width:6.3em;text-align:center;font-weight:bold;border:0.5px solid black">{{amount|intcomma}}</td>
+    </tr>
+</table>
+
+
+
+ <table style="margin-top:02%;margin-bottom:1%; text-size:2.2em" width="100%" class="table  table-bordered table-hover" id="dataTables-example">
+    <div style="margin-top:4%;margin-bottom:1%; text-size:2.2em;font-weight:bold;text-align:center;text-transform: capitalize ">{{words}} Naira Only.</div>
+</table>
+
+
+    <div style="text-size:2.2em;font-weight:bold;text-align:left">.........................................</div>
+
+    <div style="text-size:2.2em;font-weight:bold;text-align:right">Payment Details</div>
+
+
+    <div style="margin-top:-2%;text-align:left">For: Adysys Technologies</div>
+
+
+    <div style="margin-top:-0.79%;text-align:right">.........................</div>
+    <div style="text-size:2.2em;font-weight:bold;text-align:right">Account No: <span style="color: blue">8477254017</span></div>
+
+    <div style="margin-top:0.2%;margin-bottom:4;text-size:2.2em;font-weight:bold;text-align:right">Bank - FCMB</div>
+
+
+
+
+
+
+    </div>
+
+<script language="javascript" type="text/javascript">
+        function openrecprint()
+        {
+            //alert("welcome");
+            $( ".printable" ).print();
+        }
+</script>
+
+
+
+{%endblock%}

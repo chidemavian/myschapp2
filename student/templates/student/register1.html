@@ -1,0 +1,27 @@
+
+{% extends 'student/base.htm' %}
+
+{% block sectionTitle %}{% endblock %}
+
+{% block content %}
+<!-- <form action ="/admissions/register/yesno/" method ='post'> -->
+
+<div> Welcome to the admissions office of {{company.company.name}}</div>
+
+<div style="text-align: center;">Please select which category  are you</div>
+<table style="margin-top:0%;margin-bottom:0%;font-size:0.9em;text-align:center" width="100%" class="table  table-bordered" >
+
+    <tr>
+         <td  style="background:blue">
+            <a href="/admissions/register/yesno/" style="color:white">Parent/Guadian</a>
+        </td>
+        
+        <td>
+            <a href="/admissions/register/yesno/" style="color:red">Student/ Pupil</a>
+        </td>
+    </tr>
+</table>
+
+
+
+{% endblock %}

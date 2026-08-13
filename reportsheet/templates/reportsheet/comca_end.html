@@ -1,0 +1,156 @@
+
+<table style="margin-top:0%;margin-bottom:03%;font-size:0.9em;text-align:center" width="100%" class="table  table-bordered" >
+            
+                <tr >
+                    <td >S/N</td>
+                    <td >Name</td>
+                   <td >Comment</td>
+                   <td >Times Absent</td>
+                   <td >Reportsheet Progress</td>
+                </tr>
+              
+            
+                {% for student in data %}
+                    <tr >
+                        <td style='text-align:center'>{{ forloop.counter }}.</td>
+                        
+                        <td >
+                            <a href="#" style ='font-size:1em' onClick= "commentca({{ student.studentinfo.id  }});">
+                        {{ student.studentinfo.student.surname }} {{ student.studentinfo.student.firstname }} {{ student.studentinfo.student.othername }} </a></td>
+
+   
+
+                        <td > {{student.studentinfo.teacher_comment_end}} </td>
+                        <td > {{student.studentinfo.days_absent}} </td>
+
+
+                        <td title = "View Academic Performance for {{student.comment.student.fullname }}"> <a href="#" onClick= "getdialogtry1({{ student.comment.id  }});">Reportsheet Progress </a> </td>
+                    
+                    </tr>
+
+                {% endfor %}
+            
+            </table>
+
+
+
+<div id="myDialog" title="Enter Affective Skill">
+</div>
+<div id="psychomotor" title="Enter Psychomotor">
+</div>
+<div id="comment" title="Enter Comment">
+</div>
+<div id="academic" title="Student Academic Record">
+</div>
+<script type="text/javascript" >
+    $(document).ready(function() {
+        $("#myDialog").hide();
+        $("#psychomotor").hide();
+        $("#comment").hide();
+        $("#academic").hide();
+    });
+</script>
+
+<script type="text/javascript" language="javascript">
+    function commentca(vid){
+        
+        var state = vid + ':' + "{{ca}}";
+        // alert(state);
+        var url = "/reportsheet/getstucommentca/";
+        var i = 0;
+        var data='userid='+state;
+        $.ajax({
+            type:"POST",
+            url:url,
+            data:data,
+            success:function(html) {
+                //$("#myDialog").show();
+                $("#comment").html(html);
+                getcomment();
+            }
+        });
+        return false;
+    }
+
+</script>
+
+
+
+<script type="text/javascript" language="javascript">
+    function getcomment(){
+        var dialogOpts = {
+            autoOpen:true,
+            modal:true,
+            position: ["center", "middle"],
+            // height:"auto",
+            width:"auto",
+            title:"<a>Class Teacher's Comment</a>" ,
+            closeOnEscape:true,
+            show: true,
+            hide: true,
+            bgiframe: true
+        };
+        $("#comment").dialog(dialogOpts);
+    }
+
+</script>
+
+<script type="text/javascript" language="javascript">
+    function getdialogtry1(vid){
+        var state = vid + ':' + "{{ca}}";
+        // alert(state);
+        var url = "/reportsheet/getstuprogress/";
+        var i = 0;
+        var data='userid='+state;
+        $.ajax({
+            type:"POST",
+            url:url,
+            data:data,
+            success:function(html) {
+                //$("#myDialog").show();
+                $("#academic").html(html);
+                getdialog1();
+            }
+        });
+        return false;
+    }
+
+</script>
+<script type="text/javascript" language="javascript">
+    function getdialog1(){
+        var dialogOpts = {
+            autoOpen:true,
+            modal:true,
+            position: ["center", "middle"],
+            height:"auto",
+            width:"auto",
+            title:"<a>Class Teacher's Comment</a>" ,
+            closeOnEscape:true,
+            show: true,
+            hide: true,
+            bgiframe: true
+        };
+        $("#academic").dialog(dialogOpts);
+    }
+
+</script>
+
+
+<script type="text/javascript" language="javascript">
+    function getdialog13(){
+        var dialogOpts = {
+            autoOpen:true,
+            modal:true,
+            position: ["center", "middle"],
+            // height:490,
+            // width:490,
+            title:'<a>SchApp 8.0 | Student Academic Record</a>' ,
+            closeOnEscape:true,
+            show: true,
+            hide: true,
+            bgiframe: true
+        };
+        $("#academic").dialog(dialogOpts);
+    }
+
+</script>

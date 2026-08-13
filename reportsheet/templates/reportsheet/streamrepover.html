@@ -1,0 +1,109 @@
+
+            
+ <input name="submitprint" type= "submit" value="Print Report" onclick = "openrecprint();">
+
+   <div class="printable">
+
+
+    
+
+  <table style="margin-top:5%;margin-bottom:0.5%;font-size:0.7em;border:0.001em solid black" width="100%" class="table  table-bordered table" id="dataTables-example">
+    <tr >
+      <td style='border:0px solid black'>
+          <img style="width: 10em; height: 10em;" src="/media/{{k.academic.branch.company.logo_coloured }}" alt="{{ k.academic.fullname }}">
+      </td>
+
+      <td style="border:0px solid black; text-align:center; vertical-align:top;">
+          <div style="display:flex; flex-direction:column; align-items:center; justify-content:center;">
+              <table style="text-align:center;">
+                  <tr>
+                      <td style="letter-spacing:0.02em; border:0em solid black; font-weight:bold; font-family:verdana; font-size:2.5em; text-transform:capitalize;">
+                          {{company.company.name }} 
+                      </td>
+                  </tr>
+                  <tr> <td style="font-size:1.5em;">{{company.address}}</td> </tr>
+                  <tr> <td style="font-size:1.5em;">{{k.academic.branch.address}}</td> </tr>
+                  <tr>
+                      <td style="letter-spacing:0.8em; font-size:1.2em; background-color:red; color:white;">
+                          GOVERNMENT APPROVED
+                      </td>
+                  </tr>
+                  <tr>
+                      <td style="font-weight:bold; letter-spacing:1em; font-size:0.8em;">
+                          WAEC & NECO ACCREDITED
+                      </td>
+                  </tr>
+              </table>
+          </div>
+      </td>
+    </tr>
+  </table>
+
+
+
+    <div style='font-weight:bold;border:0px solid black;font-size:1em;text-align:center'>
+      <td >
+
+       Best performing students for {{klass}} {{arm}} {{term}}  {{ session }} Session
+      </td>
+
+    </div>
+    
+    <table style="text-align:center;margin-top:0%;margin-bottom:0%;font-size:0.9em" width="100%" class="table  table-bordered table" id="dataTables-example">
+
+  <tr  style="border:0.5px solid black;font-weight:bold">
+        <td style="border:0.5px solid black" >S/N</td>
+         <td style="border:0.5px solid black">NAME</td>
+         <td style="border:0.5px solid black">Reg No</td>
+         <td style="border:0.5px solid black">CLASSROOM</td>
+         <td style="border:0.5px solid black">SCORE</td>
+      </tr>
+
+{% for k in replist %}
+      <tr>
+        <td style="border:0.5px solid black"> {{forloop.counter}}.</td>
+
+        <td style="border:0.5px solid black;text-align:left">
+          {{ k.academic_rec.student.surname|title}} {{ k.academic_rec.student.firstname|title}} {{ k.academic_rec.student.othername|title}}
+        </td>
+
+        <td style="border:0.5px solid black">
+          {{k.academic_rec.student.admissionno }}
+        </td>
+
+
+
+        <td style="border:0.5px solid black">
+          {{k.academic_rec.admitted_class }}  {{ k.academic_rec.admitted_arm }}
+        </td>
+
+
+
+        <td style="border:0.5px solid black">
+          {{ k.annual_avg }}</td>
+
+
+      </tr>
+{% endfor %}
+
+
+</table>
+
+
+
+</div>
+
+
+
+
+
+
+    <script language="javascript" type="text/javascript">
+        function openrecprint()
+        {
+            //alert("welcome");
+            $( ".printable" ).print();
+        }
+    </script>
+
+

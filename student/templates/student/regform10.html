@@ -1,0 +1,193 @@
+
+
+
+
+
+
+
+<form id="form1" action=" " method="post" enctype="multipart/form-data" onsubmit="disable(this)">
+    {% csrf_token %}
+
+
+  <table style="margin-top:0.8%;margin-bottom:0.2%" class="table  table-bordered" id="dataTables-example">
+<tr >
+    <td style="background-color: #ccccc0;;font-size:0.7em;color:#000000;text-align:center" > Bio Data</td>
+</tr>
+</table>
+
+     <table style="margin-top:0.8%;margin-bottom:0%" class="table  table-bordered" id="dataTables-example">
+
+    <td> <img style = "width:10em;height:10em" src ="/media/{{data.studentpicture}}" ><br><input id="id_studentpicture" type="file" name="studentpicture" ><br><strong> Upload Picture</strong> </td>
+</table>
+    
+
+  <table style="margin-top:0.1%;margin-bottom:0%;font-size:0.9em" class="table  table-bordered" id="dataTables-example">
+<tr>
+    <td><label for="id_surname">Surname</label></td>
+    <td><input id="id_surname" type="text" name="surname" maxlength="75" value="{{ data.surname }}" class="loginTxtbox"/></td>
+    <td><label for="id_firstname">First Name</label></td>
+    <td><input id="id_firstname" type="text" name="firstname" maxlength="75" value="{{ data.firstname }}" class="loginTxtbox" /></td>
+</tr>
+
+<tr>
+    <td><label for="id_othername">Other Names</label></td>
+    <td><input id="id_othername" type="text" name="othername" maxlength="75" value="{{ data.othername }}" class="loginTxtbox" /></td>
+    <td><label for="id_address">Address</label></td>
+    <td><textarea id="id_address" rows="1" cols="30" name="address" class="loginTxtbox1">{{ data.address }}</textarea> </td>
+</tr>
+
+<tr>
+    <td><label for="id_sex">Gender</label></td>
+    <td><select name="gender" id="id_gender">
+        <option selected = "selected" value="{{data.gender}}">{{data.gender}}</option>
+        <option value="Female">Female</option>
+        <option value="Male">Male</option>
+    </select>&nbsp;</td>
+    <td><label for="id_birth_date">Date Of Birth</label></td>
+    <td><input id="id_birth_date" readonly="readonly" type="text" name="birth_date" maxlength="12" value="{{ data.birth_date|date:'Y-m-d' }}"></td>
+</tr>
+
+
+</table>
+  <table style="margin-top:0.1%;margin-bottom:0%;font-size:0.9em" class="table  table-bordered" id="dataTables-example">
+<tr>
+    <td  style="text-align: center; vertical-align: middle;"><input type="submit" value=":: Save Changes ::" name="submit"></td>
+</tr>
+
+
+</table>
+
+
+  <tr>
+
+        <td><input id="id_admissionnoold" type="hidden" name="admissionno" maxlength="25"  value="{{ data.admissionno }}"/></td>
+
+    </tr>
+
+<script>
+    $(document).ready(function() {
+        var pickerOpts = {
+            //appendText: "mm/dd/yy",
+            //defaultDate: "+5",
+            showOtherMonths: true,
+            changeMonth: true,
+            changeYear: true,
+            dateFormat:"yy-mm-dd"
+            //showButtonPanel: true
+            // showOn: "button"
+        };
+        $("#id_birth_date").datepicker(pickerOpts);
+        //$("#id_dateofresum").datepicker(pickerOpts);
+        $("#id_surname").focus();
+        //$("id_birth_date").attr('disable','True');
+
+       // getLGAs();
+       // subclass()
+
+    });
+</script>
+<script type="text/javascript" language="javascript">
+    function getLGAs(){
+        var state = $("#id_state_of_origin").val() ;
+        //alert(state);
+        var url = "/admissions/ajaxlga/";
+        var i = 0;
+        var data='userid='+state;
+        $("#id_lga").val('');
+        $("#id_lga").html('');
+        if (state != undefined){
+            $.ajax({
+                type: "POST",
+                url: url,
+                data:data,
+                success: function(data){
+                    var options = '';
+                    for (i=0; i<data.length; i++){
+                        options += '<option value="' + data[i] +'">' + data[i] + '</option>'
+                    }
+                    $("#id_lga").append(options);
+                }
+            })
+        }
+    }
+
+</script>
+
+<script type="text/javascript" language="javascript">
+    function admno(){
+        var state = $("#id_admitted_session").val() ;
+        //alert(state);
+        var url = "/admissions/admno/";
+        var i = 0;
+        var data='userid='+state;
+        $("#id_admissionno").val('');
+        $("#id_admissionno").html('');
+        if (state != undefined){
+            $.ajax({
+                type: "POST",
+                url: url,
+                data:data,
+                success: function(data){
+                    var options = data;
+                    $("#id_admissionno").val(options) ;
+                }
+            })
+        }
+    }
+
+</script>
+<script type="text/javascript" >
+    $(document).ready(function() {
+        $("#id_state_of_origin").change(function () {
+            getLGAs();
+        });
+        $("#id_admitted_class").change(function () {
+            subclass();
+        });
+    });
+</script>
+
+
+<script type="text/javascript" language="javascript">
+    function subclass(){
+        var state = $("#id_admitted_class").val() ;
+        //alert(state);
+        var p = state.charAt(0).toUpperCase();
+        //alert(p);
+        var url = "/admissions/subclass/";
+        var i = 0;
+        var data='userid='+p;
+
+        $("#id_subclass").val('');
+        $("#id_subclass").html('');
+        if (state != undefined){
+            $.ajax({
+                type: "POST",
+                url: url,
+                data:data,
+                success: function(data){
+                    var options = '';
+                    for (i=0; i<data.length; i++){
+                        options += '<option value="' + data[i] +'">' + data[i] + '</option>'
+                    }
+                    $("#id_subclass").append(options);
+                }
+            })
+        }
+
+
+
+    }
+
+</script>
+<script language="javascript" type="text/javascript">
+    function disable(f)
+    {
+        var button = f.elements['submit'];
+        button.value = 'Processing';
+        button.disabled = 'true';
+        return true;
+    }
+</script>
+
+</form>

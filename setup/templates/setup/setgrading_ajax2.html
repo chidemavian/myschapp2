@@ -1,0 +1,136 @@
+
+
+
+{% if sec %}
+<div style="text-align:center;font-size:0.6em"> {{domain}} Grading System for {{subsection}}  section</div>
+<table style="margin-top:0%;margin-bottom:0.2%;font-size:0.8em;text-align:center" width="100%" class="table  table-bordered" id="dataTables-example">
+
+                    <tr style = "font-weight:bold">
+                        <td > S/N</td>
+                        <td > Value </td>
+                        <td > Remark </td>
+                    </tr>
+
+                    {% for pincode in sec %}
+                        <tr>
+                            <td >{{ forloop.counter}}.</td>                          
+                            <td > {{ pincode.vrange}}</td>
+                            <td > <a href="#" onClick= "getgrading({{ pincode.id }});">{{ pincode.remark}}</a>
+                            </td>
+                            {% endfor %}
+                    </tr>
+     
+</table>
+
+                
+{% else %}
+<div style='text-align:center'> No grading system found</div>
+
+{% endif %}
+
+
+<div>click <a href="#" onclick="setgrading()" >here</a> to add grading </div>
+
+<input type= 'hidden' name='domain' id= 'id_dom' value ='{{domain}}'>
+<input type= 'hidden' name='subsection' id='id_subsec' value ='{{subsection}}'>
+<input type= 'hidden' name='section' id='id_sec' value ='{{section}}'>
+
+
+<div id="idgrade"></div>
+
+<div id="myclassrooms"></div>
+
+<script type="text/javascript" >
+            $(document).ready(function() {
+                $("#myclassrooms").hide();
+                $( "#id_vvalue" ).focus();
+            });
+</script>
+
+
+<script >
+    function getgrading(vid){
+        var state = vid + ":" +$("#id_dom").val();
+         // alert(state)
+        var url = "/setup/configuration/popupgrade/";
+        var i = 0;
+        var data='userid='+state;
+        $.ajax({
+            type:"POST",
+            url:url,
+            data:data,
+            success:function(html) {
+                //$("#myclassrooms").show();
+                $("#myclassrooms").html(html);
+                editdialog();
+            }
+        });
+        return false;
+    }
+
+</script>
+
+
+<script type="text/javascript" language="javascript">
+    function editdialog(){
+        var dialogOpts = {
+            autoOpen:true,
+            // modal:true,
+            // position: ["center", "middle"],
+            title:"Touch  the x to close" ,
+            closeOnEscape:true,
+            show: true,
+            // width:'auto',
+            // height:'auto'
+            // hide: true,
+            bgiframe: true
+        };
+        $("#myclassrooms").dialog(dialogOpts);
+    }
+
+</script>
+
+
+
+<script >
+    function setgrading(){
+        var state = $("#id_subsec").val()+ ":" +$("#id_dom").val()+ ":" +$("#id_sec").val();
+         // alert(state)
+        var url = "/setup/configuration/popsetgrade/";
+        var i = 0;
+        var data='userid='+state;
+        $.ajax({
+            type:"POST",
+            url:url,
+            data:data,
+            success:function(html) {
+                //$("#myclassrooms").show();
+                $("#idgrade").html(html);
+                setmygrade();
+            }
+        });
+        return false;
+    }
+
+</script>
+
+
+
+<script type="text/javascript" language="javascript">
+    function setmygrade(){
+        var dialogOpts = {
+            autoOpen:true,
+            modal:true,
+            position: ["center", "middle"],
+            height:"auto",
+            width:'auto',
+            title:'<a>Touch X to close</a>' ,
+            closeOnEscape:true,
+            show: true,
+            hide: true,
+            bgiframe: true
+        };
+        $("#idgrade").dialog(dialogOpts);
+    }
+
+</script>

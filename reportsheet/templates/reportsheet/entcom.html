@@ -1,0 +1,272 @@
+
+{% extends 'reportsheet/base_cl.htm' %}
+{% block sectionTitle %}{% endblock %}
+{% block content %}
+
+
+            <div class="row">
+                <div class="col-lg-12">
+              <h1 class="page-header"><i class="fa fa-edit fa-1x"></i> Comments</h1>
+                </div>
+                <!-- /.col-lg-12 -->
+            </div>
+
+    <table width="100%" class="table  table-bordered  " id="dataTables-example">
+        <tr>
+            <td style="text-align:center;color:white;font-size:1.2em;background-color:#006633">
+                 HOME ROOM REPORTSHEET COMMENT
+            </td>
+        </tr>
+<!--         <tr>
+            <td style="background-color:#ffffff;font-size:13px;color:red;width:100%;font-weight:bold;text-decoration:blink;text-align:center" > {{ varerr }}
+            </td>
+        </tr> -->
+</table>
+
+
+
+
+ <form action="" method="POST">
+
+            <table width="100%" class="table  table-bordered " id="dataTables-example">
+               
+        <tr>
+            <td><label >Session</label></td>
+            <td><input type="text" readonly='readonly' id='id_sessions' name="sessions" value="{{session}}"></td>
+
+        </tr>
+
+
+
+
+
+            <tr >
+             <td><label for="id_card">Classroom</label></td>
+                <td> 
+                          <select name="klass" id="id_klass" required >
+
+                         </select>
+
+
+                        <select name="arm" id="id_arm" required >
+
+                         </select>
+                </td>
+
+            </tr>
+
+        <tr >
+             <td><label for="id_term">Term</label></td>
+                <td> 
+                          <select name="term" id="id_term" required >
+
+                         </select>
+            </tr>
+
+            <tr >
+             <td><label for="id_report">Reportsheet</label></td>
+                <td> 
+                          <select name="reporttype" id="id_reporttype" required >
+                         </select>
+            </tr>
+               </table>
+
+
+
+               </form>
+
+
+
+        
+          <td>   <div class="commentbox"></div> </td>
+    
+        
+
+
+
+    <script>
+        $(document).ready(function() {
+            var pickerOpts = {
+                //appendText: "mm/dd/yy",
+                //defaultDate: "+5",
+                showOtherMonths: true,
+                changeMonth: true,
+                changeYear: true,
+                dateFormat:"yy-mm-dd"
+            };
+
+            getclass();
+        });
+    </script>
+    
+   <script type="text/javascript" >
+        $(document).ready(function() {
+
+            $("#id_arm").change(function () {
+                getterm();
+            });
+            $("#id_klass").change(function () {
+                getarm();
+            });
+
+            $("#id_reporttype").change(function () {
+                autopost2();
+            });
+
+
+        });
+    </script>
+    <script type="text/javascript" language="javascript">
+        function getclass(){
+            var state = $("#id_sessions").val() ; // i need session to determine my class
+            // alert(state);
+            var url = "/reportsheet/homeroomklass/";
+            // var url = "/reportsheet/getclass/";
+            var i = 0;
+            var data='userid='+state;
+            $("#id_klass").val('');   
+            $("#id_klass").html('');
+            if (state != undefined){
+                $.ajax({
+                    type: "POST",
+                    url: url,
+                    data:data,
+                    success: function(data){
+                        var options = '';
+                        for (i=0; i<data.length; i++){
+                            options += '<option value="' + data[i] +'">' + data[i] + '</option>'
+                        }
+                        $("#id_klass").append(options);
+                        getarm();
+
+                    }
+                })
+            }
+        }
+
+    </script>
+ 
+
+
+
+    <script type="text/javascript" language="javascript">
+        function getarm(){
+            var state = $("#id_klass").val();
+            // alert(state);
+            var url = "/reportsheet/getarmaff/";
+            // var url = "/reportsheet/getarmgrp/";
+            var i = 0;
+            var data='userid='+state;
+            $("#id_arm").val('');   
+            $("#id_arm").html('');
+            if (state != undefined){
+                $.ajax({
+                    type: "POST",
+                    url: url,
+                    data:data,
+                    success: function(data){
+                        var options = '';
+                        for (i=0; i<data.length; i++){
+                            options += '<option value="' + data[i] +'">' + data[i] + '</option>'
+                        }
+                        $("#id_arm").append(options);
+                        getterm();
+                    }
+                })
+            }
+        }
+
+    </script>
+
+
+
+        <script type="text/javascript" language="javascript">
+        function getterm(){
+            var state = $("#id_sessions").val() ; // i need session to determine my class
+            // alert(state);
+            var url = "/reportsheet/getterm/";
+            var i = 0;
+            var data='userid='+state;
+            $("#id_term").val('');   
+            $("#id_term").html('');
+            if (state != undefined){
+                $.ajax({
+                    type: "POST",
+                    url: url,
+                    data:data,
+                    success: function(data){
+                        var options = '';
+                        for (i=0; i<data.length; i++){
+                            options += '<option value="' + data[i] +'">' + data[i] + '</option>'
+                        }
+                        $("#id_term").append(options);
+                        getrep();
+
+                    }
+                })
+            }
+        }
+
+    </script>
+
+
+
+<script type="text/javascript" language="javascript">
+        function getrep(){
+            var state = $("#id_sessions").val() ; // i need session to determine my class
+            // alert(state);
+            var url = "/reportsheet/getrep/";
+            var i = 0;
+            var data='userid='+state;
+            $("#id_reporttype").val('');   
+            $("#id_reporttype").html('');
+            if (state != undefined){
+                $.ajax({
+                    type: "POST",
+                    url: url,
+                    data:data,
+                    success: function(data){
+                        var options = '';
+                        for (i=0; i<data.length; i++){
+                            options += '<option value="' + data[i] +'">' + data[i] + '</option>'
+                        }
+                        $("#id_reporttype").append(options);
+                        autopost2();
+
+                    }
+                })
+            }
+        }
+
+    </script>
+ 
+    <script type="text/javascript" language="javascript">
+        function autopost2(){
+            // var state = $("#id_sessions").val() + ':'+ $("#id_klass").val()+':'+ $("#id_arm").val() +':'+ $("#id_term").val()+':'+ $("#id_subject").val() +':'+ $("#id_reporttype").val();
+            
+            var state = $("#id_sessions").val() + 
+            ':'+ $("#id_klass").val()+
+            ':'+ $("#id_arm").val() +
+            ':'+ $("#id_term").val()+
+            ':'+ $("#id_reporttype").val();
+
+            // alert(state);
+
+            var url = "/reportsheet/stucacom/";
+            var i = 0;
+            var data='userid='+state;
+            $.ajax({
+                type:"POST",
+                url:url,
+                data:data,
+                success:function(html) {
+                    $(".commentbox").show();
+                    $(".commentbox").html(html);
+
+                }
+            });
+            return false;
+        }
+    </script>
+
+{% endblock %}

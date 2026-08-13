@@ -1,0 +1,32 @@
+
+
+{% if autocom %}
+    <table style="margin-top:0%;margin-bottom:0.4%;font-size:0.8em;text-align: center;" width="100%" class="table  table-bordered" id="dataTables-example">
+                    <tr>
+                        <td ><strong>S/N</strong></td>
+                        <!-- <td ><strong>Category </strong></td> -->
+                        <td ><strong>Range</strong></td>
+
+                        <td  style= 'text-align:center'><strong> Comment</strong></td>
+                        <td ><strong> Edit</strong></td>
+                    </tr>
+                    {% for pincode in autocom %}
+
+                        <tr>
+                        <!-- <td align="left" valign="top" style = "background-color:white;font-size:11px;width:auto;color:#000000;border:1px solid black"> <strong><a href="/controllers/edituser/{{ pincode.id }}/" style ="color:red" onclick="admno({{ pincode.id }});" title="Edit This User"> {{ pincode.username|upper }} </a></strong></td>-->
+                        <td >  {{ forloop.counter }}. </td>
+                        <!-- <td >  {{ pincode.category }}</td> -->
+                        <td > {{ pincode.startt }} - {{ pincode.stopp }} </td>
+                        <td > {{ pincode.comment }}</td>
+                        
+                        <td >  <a href="#" style="color:blue" onClick= "getdialogtry({{ pincode.id  }});">Edit Comment</a></td>
+                    {% endfor %}
+                    </tr>
+                </table>
+
+{% else %}
+<div>No Comments found</div>
+{% endif %}
+
+<div style="text-align:right; ">Click <a href="#" onClick= "addcom() ">here</a>  to add comment</div>
+

@@ -1,0 +1,51 @@
+
+
+
+
+
+
+    <script language="javascript" type="text/javascript">
+        function disable(f)
+        {
+            var button = f.elements['submit'];
+            button.value = 'Processing';
+            button.disabled = 'true';
+            return true;
+        }
+    </script>
+
+
+
+
+
+
+
+
+<form action="/controllers/admissionsofficer/{{ myviews.admission_officer_code }}/" method="post" name ="main" onsubmit="disable(this)">
+
+    {% csrf_token %}
+
+    <table style="margin-top:0.8%;margin-bottom:0%; font-size:0.8em;text-align: center;" class="table  table-bordered" id="dataTables-example">
+
+<tr style="font-weight: bold">
+        <td>Name</td>
+        <td>Status</td>
+</tr>
+<tr>
+    <td>{{myviews.staff.surname}} {{myviews.staff.firstname}} {{myviews.staff.othername}}</td>
+<td>
+    <input id="id_username" type="checkbox" name="username" {{selected}} >
+</td>
+</tr>
+</table>
+
+
+<table style="margin-top:0.1%;margin-bottom:0.2%;font-size:0.97em" width="100%" class="table  table-bordered" id="dataTables-example">
+                <tr >
+                <td  style="text-align: center; vertical-align: middle;"> 
+                
+                        <input name="submit" type= "submit" value="Delete Admissions Officer">
+                    
+                </td>
+                </tr>
+            </table>

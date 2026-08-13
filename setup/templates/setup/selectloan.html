@@ -1,0 +1,104 @@
+
+
+
+
+
+<div style ='color:gray;text-align: center;'> {{msgk}}</div> 
+
+
+
+
+
+
+
+
+<!-- 
+
+
+
+    <table style="text-align:center;margin-top:0%;margin-bottom:0%" width="100%" class="table  table-bordered table" id="dataTables-example">
+
+            <tr style="border:0.5px solid black;font-weight:bold; font-size:12px">
+                <td style="border:0.5px solid black">S/N</td>
+                <td style="border:0.5px solid black">Branch</td>
+                <td style="border:0.5px solid black">Section</td>
+
+
+                <td style="border:0.5px solid black">Sub-Section</td>
+                <td style="border:0.5px solid black">Stream</td>
+                <td style="border:0.5px solid black">Room</td>
+
+
+
+                <td style="border:0.5px solid black">Status</td>
+                <td style="border:0.5px solid black">Department</td>
+                <td style="border:0.5px solid black">Department_code</td>
+                <td style="border:0.5px solid black">ID</td>
+
+
+            </tr style="border:1px solid black">
+
+            
+
+        {% for p in msgf %}
+
+            <tr>
+                <td style="border:0.5px solid black">{{ forloop.counter }}</td>
+                <td style="border:0.5px solid black;text-align:left">{{ p.branch.id }}</td>
+                <td style="border:0.5px solid black;text-align:left">{{ p.section.section.section }}</td>
+
+                <td style="border:0.5px solid black;text-align:left">{{ p.subsection.subsection.subsection }}</td>
+                <td style="border:0.5px solid black;text-align:left">{{ p.stream.stream_alias }}</td>
+                <td style="border:0.5px solid black;text-align:left">{{ p.room }}</td>
+
+                <td style="border:0.5px solid black;text-align:left">{{ p.status }}</td>
+                <td style="border:0.5px solid black;text-align:left">{{ p.department.department.dept }}</td>
+                <td style="border:0.5px solid black;text-align:left">{{ p.streamrooms_code }}</td>
+                <td style="border:0.5px solid black;text-align:left">{{ p.id }}</td>
+
+             </tr>
+           {% endfor %}
+
+           </table>
+
+
+
+ -->
+
+
+
+
+{% for k in msg %}
+
+<div>{{k.student.student.surname}}</div>
+
+    <table style="text-align:center;margin-top:0%;margin-bottom:0%" width="100%" class="table  table-bordered table" id="dataTables-example">
+
+            <tr style="border:0.5px solid black;font-weight:bold; font-size:12px">
+                <td style="border:0.5px solid black">S/N</td>
+                <td style="border:0.5px solid black">Subject</td>
+                <td style="border:0.5px solid black">Term</td>
+                <td style="border:0.5px solid black">subjectscore_klass</td>
+                <td style="border:0.5px solid black">teacher_klass</td>
+                <td style="border:0.5px solid black">Akademic_rec_klass</td>
+                <td style="border:0.5px solid black">ID </td>
+            </tr style="border:1px solid black">
+
+            
+
+        {% for p in k.subjectscore %}
+
+            <tr>
+                <td style="border:0.5px solid black">{{ forloop.counter }}.</td>
+                <td style="border:0.5px solid black;text-align:left">{{ p.subject }}</td>
+                <td style="border:0.5px solid black;text-align:left">{{ p.academic_rec.term }}</td>
+                <td style="border:0.5px solid black;text-align:left">{{ p.classroom.stream.stream_alias }}{{ p.classroom.room }}</td>
+                <td style="border:0.5px solid black;text-align:left">{{ k.teacher.room.stream.stream_alias}} {{ k.teacher.room.room }}</td>
+                <td style="border:0.5px solid black;text-align:left">{{ k.student.admitted_class}} {{ k.student.admitted_arm }}</td>
+                <td style="border:0.5px solid black;text-align:left">{{ p.classroom.id }}</td>
+             </tr>
+           {% endfor %}
+
+           </table>
+
+{% endfor %}

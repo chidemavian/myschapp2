@@ -1,0 +1,86 @@
+
+
+
+<table style="margin-top:0.8%;margin-bottom:02%;text-align: center;" class="table  table-bordered" id="dataTables-example">
+
+                <tr>
+
+                    <td >S/N</td>
+                    <td >Name</td>
+                    <td >Principal's Comment</td>
+
+                </tr>
+
+
+                {% for student in data %}
+                    <tr>
+                        <td >{{ forloop.counter }} .</td>
+                        <td style="text-align: left;">{{ student.student.surname|title }} {{ student.student.firstname|title }}  {{ student.student.othername|title }}</td>
+                        {% if report_type == 'End term' %}
+                        <td > <a href="#" style="color:blue" onClick= "comment({{ student.id  }});"> {{student.principal_comment_end}} </a> </td>
+                        {% else %}
+                        <td > <a href="#" style="color:blue" onClick= "comment({{ student.id  }});"> {{student.principal_comment_mid}} </a> </td>
+                        {% endif %}
+                    </tr>
+                {% endfor %}
+
+
+            </table>
+
+
+<input type="hidden" name="report_type" id="id_report_type" value="{{report_type}}">
+
+<div id="comment" title="Enter Comment"></div>
+
+<div id="academic" title="Student Academic Record"></div>
+
+<script type="text/javascript" >
+    $(document).ready(function() {
+        $("#comment").hide();
+        $("#academic").hide();
+    });
+</script>
+
+<script type="text/javascript" language="javascript">
+    function comment(vid){
+        var state = $("#id_report_type").val() + ':'+ vid;
+        // alert(state);
+        var url = "/reportsheet/getprinicipalcomment/";
+        var i = 0;
+        var data='userid='+state;
+        $.ajax({
+            type:"POST",
+            url:url,
+            data:data,
+            success:function(html) {
+                //$("#myDialog").show();
+                $("#comment").html(html);
+                getcomment();
+            }
+        });
+        return false;
+    }
+
+</script>
+<script type="text/javascript" language="javascript">
+    function getcomment(){
+        var dialogOpts = {
+            // autoOpen:true,
+            // modal:true,
+            // position: ["center", "middle"],
+            height:'auto',
+            width:'auto',
+            // title:'<a href="#">SchApp v8.0 | Principal Comment</a>' ,
+            closeOnEscape:true,
+            show: true,
+            hide: true,
+            bgiframe: true
+        };
+        $("#comment").dialog(dialogOpts);
+    }
+
+</script>
+
+
+
+

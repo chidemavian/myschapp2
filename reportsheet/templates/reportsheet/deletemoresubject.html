@@ -1,0 +1,74 @@
+
+
+
+
+
+
+<form action="/reportsheet/confirmdeletemoresubject/{{id }}/" method="post" onsubmit="disable(this)">
+
+
+
+
+
+    <div style="text-align:center">
+            Press ESC to close this box
+        
+    </div>
+
+     <table style="margin-top:0%;margin-bottom:0%;font-size: 0.6em;font-weight:normal;font-family:verdana ;" class="table  table-bordered" id="dataTables-example">
+
+                    <tr>
+                        <td style="color:blue;"> Session</td>
+                        <td> {{details.academic_rec.student.admitted_session}}  </td>
+                    </tr>
+                    <tr>
+                        <td style="color:blue;">   Term  </td>
+                        <td>  {{details.academic_rec.term}} </td>
+                    </tr>
+
+
+                    <tr>
+                        <td style="color:blue;">
+                            Adm. No
+                        </td>
+                        <td>
+                           {{details.academic_rec.student.admissionno}}
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style="color:blue;">
+                            Student Name
+                        </td>
+                        <td>
+                            {{ details.academic_rec.student.surname }} {{ details.academic_rec.student.firstname }} {{ details.academic_rec.student.othername }}
+                        </td>
+
+                    </tr>
+                    <tr>
+
+                        <td style="color:blue;">  Classroom</td>
+                        <td>{{details.academic_rec.admitted_class}}{{details.academic_rec.admitted_arm}} </td>
+                    </tr>
+
+                    <tr>
+                        <td style="color:blue;">
+                            Subject
+                        </td>
+                        <td>
+                            {{details.subject}}
+                        </td>
+            
+                    </tr>
+
+                    <tr>
+                        <td colspan="3" style="text-align:center;"><input  type="submit" value=":: Delete Subject ::" name="submit"></td>
+                    </tr>
+                </table>
+
+
+
+</form>
+
+
+

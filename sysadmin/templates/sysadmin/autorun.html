@@ -1,0 +1,267 @@
+{% extends "sysadmin/base.htm" %}
+{%block head %}
+    {%block title %}{%endblock%}
+{%endblock %}
+{%block content%}
+
+
+    <div >
+        <div  style="background-color:#ccccc0;width:100%; font-size:1em;text-align:center;">AUTO COMMENT TABLE  </div>
+
+
+    <table style="margin-top:0%;margin-bottom:0.4%;font-size:0.8em" width="100%" class="table  table-bordered" id="dataTables-example">
+    <tr style="text-align:center;">
+      <td >
+          <a href="/controllers/comauto/"  style="color:red">Set up</a>
+      </td>
+
+      <td  style="background:blue">
+          <a href="/controllers/autorun/"  style="color:white">Run</a>
+      </td>      
+    </tr>
+</table>       
+
+        <div  style="color:red;font-family:verdana;font-size:13px;text-decoration:blink;background-color:#ffffff;text-align:center;" > {{varerr}}</div>
+
+
+        <form action="" method="post" name ="main" onsubmit="disable(this)">
+
+            {% csrf_token %}
+
+    <table style="margin-top:0%;margin-bottom:0.4%;font-size:0.8em" width="100%" class="table  table-bordered" id="dataTables-example">
+        <tr>
+            <td><label >Session</label></td>
+            <td><input type="text" readonly='readonly' id='id_sessions' name="sessions" value="{{session}}"></td>
+
+        </tr>
+              
+
+            <tr >
+             <td><label for="id_term">Term</label></td>
+                <td> 
+                          <select name="term" id="id_term" required >
+
+                         </select>
+            </tr>
+
+
+
+
+            <tr >
+             <td><label for="id_reportsheet">Reportsheet</label></td>
+                <td> 
+                          <select name="reportsheet" id="id_reportsheet" required >
+                            <option value="End Term">End term</option>
+
+                         </select>
+            </tr>
+
+            </table>
+
+
+        <table style="margin-top:0%;margin-bottom:2%;font-size:0.8em" width="100%" class="table  table-bordered" id="dataTables-example">
+                    <tr>
+                        <td>
+                        <div style='text-align:center'>
+                            <input name="submit" type= "submit" value="::Run Auto Comment::">
+                        </div>
+                        </td>
+
+                    </tr>
+    </table>
+
+</form>
+
+
+
+{% if comment %}
+    <table style="margin-top:0%;margin-bottom:0.4%;font-size:0.8em" width="100%" class="table  table-bordered" id="dataTables-example">
+                    
+                    <tr>
+                        <td ><strong>S/N</strong></td>
+                        <td ><strong>User ID </strong></td>
+                        <td ><strong>Date</strong></td>
+                        <td ><strong>Term</strong></td>
+                        <td ><strong> Assessment Type</strong></td>
+                        <td ><strong> Time</strong></td>     
+               </tr>
+                    {% for pincode in comment %}
+
+                        <tr>
+                        <td >  {{forloop.counter}} </td>
+                        <td > {{varuser}} </td>                        
+                        <td > {{pincode.ddate}} </td>
+                        <td > {{pincode.term}} term</td>
+                        <td > {{pincode.reportsheet}}</td>
+                        <td > {{pincode.ttime}}</td>
+                    {% endfor %}
+                    </tr>
+                </table>
+
+    {% endif %}
+
+
+
+
+    <div id="myDialog" title="Edit Teacher">
+    </div>
+
+
+
+    <script type="text/javascript" >
+        $(document).ready(function() {
+            $("#myDialog").hide();
+        });
+    </script>
+    <script type="text/javascript" language="javascript">
+        function getdialogtry(vid){
+            //alert(vid);
+            var state = vid;
+            var url = "/controllers/getcommm/";
+            var i = 0;
+            var data='userid='+state;
+            $.ajax({
+                type:"POST",
+                url:url,
+                data:data,
+                success:function(html) {
+                    //$("#myDialog").show();
+                    $("#myDialog").html(html);
+                    getdialog();
+                }
+            });
+            return false;
+        }
+
+    </script>
+    <script type="text/javascript" language="javascript">
+        function getdialog(){
+            var dialogOpts = {
+                autoOpen:true,
+                modal:true,
+                position: ["center", "middle"],
+                height:350,
+                width:510,
+                title:'Delete Class Teacher' ,
+                closeOnEscape:true,
+                show: true,
+                hide: true,
+                bgiframe: true
+            };
+            $("#myDialog").dialog(dialogOpts);
+        }
+
+    </script>
+
+
+    <script>
+        $(document).ready(function() {
+            $("#id_comment").focus();
+           // range();
+            $("#id_category").change();
+            range();
+
+            $("#id_category").change(function () {
+                range();
+            });            
+
+        });
+    </script>
+
+
+    <script type="text/javascript" language="javascript">
+        function range(){
+            var state = $("#id_category").val() ;
+            var url = "/controllers/comauto/range/"; 
+            var i = 0;
+            var data='userid='+state;
+            $("#id_krang").val('');
+            $("#id_krang").html('');
+            if (state != undefined){
+                $.ajax({
+                    type: "POST",
+                    url: url,
+                    data:data,
+                    success: function(data){
+                        var options = '';
+                        for (i=0; i<data.length; i++){
+                            options += '<option value="' + data[i] +'">' + data[i] + '</option>'
+                        }
+                        $("#id_krang").append(options);
+                    }
+                })
+            }
+        }
+
+    </script>
+
+
+    <script>
+        $(document).ready(function() {
+            var pickerOpts = {
+                //appendText: "mm/dd/yy",
+                //defaultDate: "+5",
+                showOtherMonths: true,
+                changeMonth: true,
+                changeYear: true,
+                dateFormat:"yy-mm-dd"
+            };
+
+            getterm();
+        });
+    </script>
+    
+   <script type="text/javascript" >
+        $(document).ready(function() {
+
+            $("#id_subject").change(function () {
+                getrep();
+            });
+            $("#id_arm").change(function () {
+                getsubject();
+            });
+            $("#id_klass").change(function () {
+                getarm();
+            });
+
+            $("#id_reporttype").change(function () {
+                autopost2();
+            });
+            $("#id_term").change(function () {
+                getclass();
+            });
+
+        });
+    </script>
+
+
+
+        <script type="text/javascript" language="javascript">
+        function getterm(){
+            var state = $("#id_sessions").val() ; // i need session to determine my class
+            // alert(state);
+            var url = "/reportsheet/getterm/";
+            var i = 0;
+            var data='userid='+state;
+            $("#id_term").val('');   
+            $("#id_term").html('');
+            if (state != undefined){
+                $.ajax({
+                    type: "POST",
+                    url: url,
+                    data:data,
+                    success: function(data){
+                        var options = '';
+                        for (i=0; i<data.length; i++){
+                            options += '<option value="' + data[i] +'">' + data[i] + '</option>'
+                        }
+                        $("#id_term").append(options);
+                        // getclass();
+
+                    }
+                })
+            }
+        }
+
+    </script>
+{%endblock%}

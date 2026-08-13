@@ -1,0 +1,132 @@
+
+
+
+
+
+<table style="margin-top:2%;margin-bottom:2%;font-size:0.9em" width="100%" class="table  table-bordered" id="dataTables-example">
+
+         <tr >
+           <td >{{ form.location.label_tag }} </td><td>{{ form.location }}</td>
+       </tr>
+
+
+         <tr >
+           <td >{{ form.section.label_tag }} </td><td>{{ form.section }}</td>
+       </tr>
+
+</table>
+
+
+
+
+
+<tr >
+<div class="boxsubsections"></div>
+</tr>
+
+
+    
+  <script type="text/javascript" >
+        $(document).ready(function() {            
+
+
+            $("#id_location").change(function () {
+                getsection();
+            });
+
+            $("#id_section").change(function () {
+                postclient();
+            });
+
+            findlocation();
+    
+        });
+    </script>
+
+
+
+
+        <script type="text/javascript" language="javascript">
+        function findlocation(){
+            var state = "{{varuser}}" + ":" + $("#id_client").val();
+            alert(state);
+            var url = "/platformadmin/onboarding/client/section/findlocation/";
+            var i = 0;
+            var data='userid='+state;
+            $("#id_location").val('');   
+            $("#id_location").html('');
+            if (state != undefined){
+                $.ajax({
+                    type: "POST",
+                    url: url,
+                    data:data,
+                    success: function(data){
+                        var options = '';
+                        for (i=0; i<data.length; i++){
+                            options += '<option value="' + data[i] +'">' + data[i] + '</option>'
+                        }
+                        $("#id_location").append(options);
+                        getsection();
+
+                    }
+                })
+            }
+        }
+
+    </script>
+
+
+
+        <script type="text/javascript" language="javascript">
+        function getsection(){
+            var state = "{{varuser}}" + ":" + $("#id_client").val();
+            // alert(state);
+            var url = "/platformadmin/onboarding/client/section/getsections/";
+            var i = 0;
+            var data='userid='+state;
+            $("#id_section").val('');   
+            $("#id_section").html('');
+            if (state != undefined){
+                $.ajax({
+                    type: "POST",
+                    url: url,
+                    data:data,
+                    success: function(data){
+                        var options = '';
+                        for (i=0; i<data.length; i++){
+                            options += '<option value="' + data[i] +'">' + data[i] + '</option>'
+                        }
+                        $("#id_section").append(options);
+                        postclient();
+
+                    }
+                })
+            }
+        }
+
+    </script>
+
+
+        <script type="text/javascript" language="javascript">
+        function postclient(){
+
+            var state =  $("#id_client").val()+ ":" + $("#id_location").val() + ":" + $("#id_section").val()+ ":" + $("#id_reportshetttype").val();
+
+            // alert(state);
+
+            var url = "/platformadmin/onboarding/client/assessmet/asesajax/";
+            var i = 0;
+            var data='userid='+state;
+            $.ajax({
+                type:"POST",
+                url:url,
+                data:data,
+                success:function(html) {
+                    $(".boxsubsections").show();
+                    $(".boxsubsections").html(html);
+
+                }
+            });
+            return false;
+        }
+    </script>

@@ -1,0 +1,51 @@
+
+
+{% load humanize %}
+
+
+
+<form action="" method="POST"  onsubmit="disable(this)">
+    {% csrf_token %}
+
+   <table style="margin-top:01%;margin-bottom:0%;font-size:0.8em;text-align:center" width="100%" class="table  table-bordered" id="dataTables-example">
+
+    <tr>
+      <td >{{school.name}}</td>
+    </tr>
+
+</table>
+
+
+   <table style="margin-top:01%;margin-bottom:0%;font-size:0.6em;text-align:center" width="100%" class="table  table-bordered" id="dataTables-example">
+
+        <tr >
+
+
+  <td>{{term}}     Term </td>
+            <td>
+                <input name = 'myterm' type='text' value='{{sec}}' required>
+            </td>
+</tr>
+
+</table>
+
+<table style="margin-top:0.9%;margin-bottom:2%;font-size:0.9em" width="100%" class="table  table-bordered" id="dataTables-example">
+           <div class="card-footer">
+            <td >
+              <input class="btn btn-lg btn-success btn-block" name="submit" type= "submit" value="Save">
+            </td>
+          </div>
+
+</table>
+
+
+ <input type= 'hidden' name='school_code' value ='{{school_code}}'>
+  <input type= 'hidden' name='term_code' value ='{{term_code}}'>
+  
+
+</form>
+
+
+
+
+

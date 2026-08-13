@@ -1,0 +1,47 @@
+
+{% extends 'student/base.htm' %}
+
+{% block sectionTitle %}{% endblock %}
+
+{% block content %}
+
+
+
+<div style="text-align: center;">Do you have any wards / kids in our school, whether past or present?</div>
+
+  <table style="margin-top:01%;margin-bottom:03%;font-size:0.7em;text-align:center" width="100%" class="table  table-bordered" id="dataTables-example">
+
+
+<tr>
+
+<td>
+<table style="margin-top:2%;margin-bottom:2%;font-size:0.9em" width="100%" class="table  table-bordered" id="dataTables-example">
+           <div class="card-footer">
+                <td>
+
+                    <a class="btn btn-lg btn-success btn-block" href="/admissions/register/yess/" style="color:white">Yes</a>
+                </td>
+          </div>
+
+</table>
+</td>
+<td>
+<table style="margin-top:2%;margin-bottom:2%;font-size:0.9em" width="100%" class="table  table-bordered" id="dataTables-example">
+           <div class="card-footer">
+
+                <td>
+
+                    <a class="btn btn-lg btn-success btn-block" href="/admissions/register/noh/" style="color:white">No</a>
+                </td>
+          </div>
+
+</table>
+</td>
+</tr>
+
+
+</table>
+
+
+
+{% endblock %}

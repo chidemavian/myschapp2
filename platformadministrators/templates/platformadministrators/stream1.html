@@ -1,0 +1,74 @@
+
+
+
+<table style="margin-top:01%;margin-bottom:03%;font-size:1em;text-align:center" width="100%" class="table  table-bordered" id="dataTables-example">
+
+    <tr style="font-weight:bold">
+        <td>S/N</td>
+        <td>Stream</td>
+        <td>Alias</td>
+
+    </tr>
+
+     {% for v in business_streams %}         
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td> {{v.stream}} </td>
+            <td><a href="#" onClick= "mystreamalias({{ v.code }})"> {{v.alias}}</a></td>
+        </tr>        
+    {% endfor %}
+
+
+</table>
+
+  
+
+
+<div id="mystream" title="Stream Dialog Box"></div>
+
+<script type="text/javascript" >
+            $(document).ready(function() {
+                $("#mystream").hide();
+            });
+</script>
+
+
+<script >
+    function mystreamalias(vid){
+        var state = vid + ":" + '{{branch_code}}' + ":" + '{{bsubsection}}'+ ":" + '{{section_code}}' ;
+         // alert(state)
+        var url = "/platformadmin/onboarding/client/classrooms/popstream/";
+        var i = 0;
+        var data='userid='+state;
+        $.ajax({
+            type:"POST",
+            url:url,
+            data:data,
+            success:function(html) {
+                //$("#mystream").show();
+                $("#mystream").html(html);
+                get_str_dialog();
+            }
+        });
+        return false;
+    }
+
+</script>
+
+<script type="text/javascript" language="javascript">
+    function get_str_dialog(){
+        var dialogOpts = {
+            autoOpen:true,
+            // modal:true,
+            // position: ["center", "middle"],
+            title:"Touch  the x to close" ,
+            closeOnEscape:true,
+            show: true,
+            // hide: true,
+            bgiframe: true
+        };
+        $("#mystream").dialog(dialogOpts);
+    }
+
+</script>
+

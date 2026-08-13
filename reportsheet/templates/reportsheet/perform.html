@@ -1,0 +1,298 @@
+
+
+{% extends 'reportsheet/base_cl.htm' %}
+
+{% block sectionTitle %}{% endblock %}
+
+{% block content %}
+
+
+            <div class="row">
+                <div class="col-lg-12">
+              <h1 class="page-header"><i class="fa fa-edit fa-1x"></i> Students' Performances Check</h1>
+                </div>
+                <!-- /.col-lg-12 -->
+            </div>
+
+    <table style="margin-top:0%;margin-bottom:0.4%;font-size:0.8em" width="100%" class="table  table-bordered" id="dataTables-example">
+    <tr style="text-align:center;">
+      <td style="background:blue">
+          <a href="/reportsheet/performance/selection/"  style="color:white">Subject based Performance</a>
+      </td>
+
+      <td  >
+          <a href="/reportsheet/performance/overall/"  style="color:red">Overall Performance</a>
+      </td>      
+    </tr>
+</table> 
+
+
+    <form action="" method="POST">
+        {% csrf_token %}
+             <table style="margin-top:0.8%;margin-bottom:0%" class="table  table-bordered" id="dataTables-example">
+        <tr>
+            <td><label >Session</label></td>
+            <td><input type="text" readonly='readonly' id='id_sessions' name="sessions" value="{{session}}"></td>
+
+        </tr>
+
+
+        <tr >
+             <td><label for="id_card">Classroom</label></td>
+                <td>
+                          <select name="klass" id="id_klass" required >
+
+                         </select>
+
+
+                        <select name="arm" id="id_arm" required >
+
+                         </select>
+                </td>
+
+            </tr>
+
+
+            <tr style="display:none;">
+              <td><label for="id_subgrp">subject group</label></td>
+              <td>
+                <select name="subgrp" id="id_subgrp" required>
+                </select>
+              </td>
+            </tr>
+
+
+            <tr >
+             <td><label for="id_subject">Subject</label></td>
+                <td>
+                          <select name="subject" id="id_subject" required >
+
+                         </select>
+            </tr>
+
+                 <tr>
+                      <td style='font-weight:bojd'>Peridicity</td>
+                          <td>
+                          <select name="Periodicity" id="Periodicity">
+                          <option value="-----">-----</option>
+                          <option value="First">First Term</option>
+                          <option value="Second">Second Term</option>
+                          <option value="Third">Third Term</option>
+                          <option value="Annual">Session</option>
+                          </select>
+                         </td>
+                </tr>
+
+
+
+                 <tr>
+                  <td style='font-weight:bojd'>Sort By</td>
+                      <td>
+                          <select name="Sort" id="Sort">
+                          <option value="-----">-----</option>
+                          <option value="stream">Stream</option>
+                          <option value="room">Classroom</option>
+                          </select>
+                      </td>
+                </tr>
+
+
+
+            </table>
+
+</form>
+
+
+
+
+   <table style="margin-top:0.8%;margin-bottom:0%" class="table  table-bordered" id="dataTables-example">
+<td colspan="20"><div class="perfbox"></div></td>
+
+</table>
+
+
+    <!--<div id="regform" style="width: 100%;"></div>-->
+
+
+    
+   <script type="text/javascript" >
+        $(document).ready(function() {
+
+
+            $("#id_klass").change(function () {
+                getarm();
+            });
+
+            $("#id_arm").change(function () {
+                getsubgrp();
+            });
+
+
+
+            $("#id_subject").change(function () {
+                autopost2();
+            });
+            $("#Periodicity").change(function () {
+                autopost2();
+            });
+
+            $("#Sort").change(function () {
+                autopost2();
+            });
+
+
+
+            loadclasslist();
+
+        });
+    </script>
+
+
+
+    <script type="text/javascript" language="javascript">
+        function loadclasslist(){
+            var state = $("#id_sessions").val();
+            // alert(state);
+            var url = "/admissions/register/loadklass/";
+            var i = 0;
+            var data='userid='+state;
+            $("#id_klass").val('');   
+            $("#id_klass").html('');
+            if (state != undefined){
+                $.ajax({
+                    type: "POST",
+                    url: url,
+                    data:data,
+                    success: function(data){
+                        var options = '';
+                        for (i=0; i<data.length; i++){
+                            options += '<option value="' + data[i] +'">' + data[i] + '</option>'
+                        }
+                        $("#id_klass").append(options);
+                        getarm();
+
+                    }
+                })
+            }
+        }
+
+    </script>
+
+
+    <script type="text/javascript" language="javascript">
+        function getarm(){
+            var state = $("#id_klass").val() ; // i need session to determine my class
+            // alert(state);
+            var url = "/admissions/register/loadarm/";
+            var i = 0;
+            var data='userid='+state;
+            $("#id_arm").val('');   
+            $("#id_arm").html('');
+            if (state != undefined){
+                $.ajax({
+                    type: "POST",
+                    url: url,
+                    data:data,
+                    success: function(data){
+                        var options = '';
+                        for (i=0; i<data.length; i++){
+                            options += '<option value="' + data[i] +'">' + data[i] + '</option>'
+                        }
+                        $("#id_arm").append(options);
+                        getsubgrp();
+
+                    }
+                })
+            }
+        }
+
+    </script>
+
+
+        <script type="text/javascript" language="javascript">
+        function getsubgrp(){
+            var state = $("#id_klass").val() + ":"+ $("#id_arm").val() ;
+            // alert(state);
+            var url = "/admissions/register/loadsubgroup/";
+            var i = 0;
+            var data='userid='+state;
+            $("#id_subgrp").val('');   
+            $("#id_subgrp").html('');
+            if (state != undefined){
+                $.ajax({
+                    type: "POST",
+                    url: url,
+                    data:data,
+                    success: function(data){
+                        var options = '';
+                        for (i=0; i<data.length; i++){
+                            options += '<option value="' + data[i] +'">' + data[i] + '</option>'
+                        }
+                        $("#id_subgrp").append(options);
+                        getsubjects();
+                    }
+                })
+            }
+        }
+
+    </script>
+
+
+
+    
+
+        <script type="text/javascript" language="javascript">
+        function getsubjects(){
+            var state = $("#id_subgrp").val();  // i need subclass to determine my subject
+            
+            // alert(state);
+            var url = "/controllers/subject-reportajax/";
+            var i = 0;
+            var data='userid='+state;
+            $("#id_subject").val('');  // here is subject, values depend on subclass
+            $("#id_subject").html('');
+            if (state != undefined){
+                $.ajax({
+                    type: "POST",
+                    url: url,
+                    data:data,
+                    success: function(data){
+                        var options = '';
+                        for (i=0; i<data.length; i++){
+                            options += '<option value="' + data[i] +'">' + data[i] + '</option>'
+                        }
+                        $("#id_subject").append(options);
+                        autopost2();
+                    }
+                })
+            }
+        }
+
+    </script>
+
+
+
+ 
+    <script type="text/javascript" language="javascript">
+        function autopost2(){
+            var state = $("#id_sessions").val() + ':'+ $("#id_klass").val()+':'+ $("#id_arm").val() +':'+  $("#id_subject").val()+':'+ $("#Periodicity").val()+':'+$("#Sort").val();
+            // alert(state);
+            var url = "/reportsheet/getstudentperf/";
+            var i = 0;
+            var data='userid='+state;
+            $.ajax({
+                type:"POST",
+                url:url,
+                data:data,
+                success:function(html) {
+                    // $(".perfbox").hide();
+                    $(".perfbox").show();
+                    $(".perfbox").html(html);
+
+                }
+            });
+            return false;
+        }
+    </script>
+
+{% endblock %}

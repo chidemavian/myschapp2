@@ -1,0 +1,32 @@
+{% extends 'student/base.htm' %}
+{% block sectionTitle %}Student Registration{% endblock %}
+{% block content %}
+
+
+
+
+<div style="text-align:center">Parent Registration Menu</div>
+
+
+
+
+
+   <table style="margin-top:0%;margin-bottom:0%;font-size:0.98em;background-color: #ccccc0;color:#000000" width="100%" class="table  table-bordered" id="dataTables-example">
+
+    <tr style="text-align:center;">
+      <td >
+          <a href="/admissions/register/noh/"  style="color:black  ">New</a>
+      </td>
+
+      <td style="background:blue" >
+          <a href="/admissions/register/yess/"  style="color:white;">Returning</a>
+      </td>      
+    </tr>
+</table>
+<div style="text-align:center;color: red;">{{msg}}</div>
+
+
+
+
+
+{% endblock %}

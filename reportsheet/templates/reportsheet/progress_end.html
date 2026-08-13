@@ -1,0 +1,100 @@
+
+
+<table style="margin-top:0%;margin-bottom:0%;text-align:center" width="100%" class="table  table-bordered" > 
+                        <td style="text-align: center">
+                        <img style="width: 6em; height: 6em;"src="/media/{{ getdetails.student.studentpicture  }}" alt="{{ k.studentinfo.fullname  }}">
+                    </td>
+
+<table style="margin-top:0%;margin-bottom:0%;font-size:0.7em;text-align:left" width="100%" class="table  table-bordered" >
+
+                <tr>
+                    <td style="color:blue;">
+                        Adm. No
+                    </td>
+                    <td>
+                        {{ getdetails.student.admissionno }}
+                    </td>
+
+
+                </tr>
+                <tr>
+                    <td style="color:blue;">
+                        Student Name
+                    </td>
+                    <td  >
+                        {{ getdetails.student.surname }}  {{ getdetails.student.firstname }}  {{ getdetails.student.othername }}
+                    </td>
+
+                </tr>
+                <tr>
+                    <td style="color:blue;">
+                        Session
+                    </td>
+                    <td>
+                        {{ getdetails.student.admitted_session}}
+                    </td>
+                </tr>
+                <tr>
+
+                    <td style="color:blue;">Term  </td>
+                    <td>  {{getdetails.term}} </td>
+                </tr>
+                <tr>
+
+                    <td style="color:blue;">      Classroom   </td>
+                    <td>  {{getdetails.admitted_class}} {{getdetails.admitted_arm}}  </td>
+                </tr>
+
+            </table>
+
+
+
+<table style="margin-top:0%;margin-bottom:0%;font-size:0.7em;text-align:left" width="100%" class="table  table-bordered" >
+                <tr>
+                    <td style="color:blue;">
+                        No.Of Days Present
+                    </td>
+                    <td style="font-weight:bold;color: red; text-align:left">
+                        {{ getdetails.days_present }}
+                    </td>
+                    <td style="color:blue;">
+                        No.Of Days Absent
+                    </td>
+                    <td style="font-weight:bold;color: red; text-align:left">
+                        {{ getdetails.days_absent }}
+                    </td>
+
+                </tr>
+s
+
+</table>
+    
+
+<table style="margin-top:0%;margin-bottom:0%;font-size:0.7em;text-align:center" width="100%" class="table  table-bordered" >
+
+                      <tr>
+                          <td >S/N</td>
+                          <td >Subject</td>
+                          <td >Term Score</td>
+                          <td >Grade</td>
+                          <!-- <td >Teacher's Name</td> -->
+                      </tr>
+                          {% for p in subject %}
+                              <tr>
+                                  <td >{{ forloop.counter }}.</td>
+                                  <td >{{ p.subject }}</td>
+                                  <td >{{ p.term_score }}</td>
+                                  <td >{{ p.grade_endterm }}</td>
+                                  <!-- <td >{{ p.subject_teacher }}</td> -->
+                              </tr>
+
+                          {% endfor %}
+
+                      </table>
+
+                  </td>
+              </tr>
+
+            </table>
+
+

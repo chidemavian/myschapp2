@@ -1,0 +1,152 @@
+
+{% extends 'reportsheet/base_cl.htm' %}
+{%block head %}
+    {%block title %}SchApp{%endblock%}
+{%endblock %}
+{%block content%}
+
+
+            <div class="row">
+                <div class="col-lg-12">
+              <h1 class="page-header"><i class="fa fa-edit fa-1x"></i> Subject Scores</h1>
+                </div>
+                <!-- /.col-lg-12 -->
+            </div>
+
+        <div style='color:green;text-align:center'>Touch each name to enter score</div>
+         <table style="margin-top:0.8%;margin-bottom:0%" class="table  table-bordered" id="dataTables-example">
+
+           
+            <tr>
+                <td>Session</td>
+                <td> {{session }}</td>
+            </tr>
+
+            <tr>
+                <td style='font-weight: bold;'>Subject</td>
+                <td><span style='color:blue'>{{subject}}</span></td>
+            </tr>
+            <tr>
+                <td style='font-weight: bold;'>Assessment type</td>
+                <td><span style='color:blue'>{{rep}} Reportsheet</span></td>
+            </tr>
+            <tr><td style='font-weight: bold;'>Term</td>
+                <td><span style='color:blue'>{{term}}</span></td>
+            </tr>
+            <tr>
+                <td style='font-weight: bold;'>Classroom</td>
+                <td><span style='color:blue'>{{klass}}{{arm}}</span></td>
+            </tr>
+        </table>
+
+<input type="hidden" name="report" id="id_reporttype"  value="Mid term" readonly="readonly">
+<input type="hidden" name="klass" id="id_klass"  value="{{klass}}" readonly="readonly">
+
+<tr style="margin-top:02%;margin-bottom:02%;">Click<a href = "/reportsheet/enterca/" style = " color:red"> here </a>to change Subject</tr>
+
+     <table style="margin-top:0%;margin-bottom:02%;font-size:1em" class="table  table-bordered" id="dataTables-example">
+                            <thead >
+                            <tr style="text-align:center;font-weight:bold">
+                                <td >S/N</td>
+                                <td >Name</td>
+                                <td > Mid term Score</td>
+                            </tr>
+                            </thead>
+
+                            <tbody>
+                                
+                            {% for student in data %}
+                                <tr style="font-weight:bod;text-align:center">
+                                    <td >{{ forloop.counter }}.</td>
+
+                                   <td title = "enter {{ student.subject }} score for {{student.name.academic_rec.student.surname}}">
+                                    <a href="#" onClick= "get_midterm_dialog({{ student.name.id  }})">
+
+                                    {{ student.name.academic_rec.student.surname }} {{ student.name.academic_rec.student.firstname }} {{ student.name.academic_rec.student.othername }} 
+
+                                </a>
+                                    </td>
+
+                                    <td>
+                                             <table style="margin-top:0.8%;margin-bottom:02%;font-size:0.8em" class="table  table-bordered" id="dataTables-example">
+
+
+                                                  {% for row in student.details %}
+                                            <tr>
+                                              <td>{{ row.assessmentM }}</td>
+                                              <td>{{ row.scoreM }}</td>
+                                            </tr>
+                                                  {% endfor %}
+                                        </table>
+                                    </td>
+
+
+                                </tr>
+                            {% endfor %}
+                    
+                            </tbody>
+        
+                        </table>
+                </td>
+            </tr>
+        </table>
+
+
+
+
+    <div id="myDialog" title="Enter Assessment Score"></div>
+
+  
+<script type="text/javascript" >
+            $(document).ready(function() {
+                $("#myDialog").hide();
+            });
+</script>
+
+
+<script >
+    function get_midterm_dialog(vid){
+        var state = vid +':'+ $("#id_reporttype").val() +':'+ $("#id_klass").val();
+         // alert(state)
+        var url = "/reportsheet/getsubjectscore1/";
+        var i = 0;
+        var data='userid='+state;
+        $.ajax({
+            type:"POST",
+            url:url,
+            data:data,
+            success:function(html) {
+                //$("#myDialog").show();
+                $("#myDialog").html(html);
+                getdialog();
+            }
+        });
+        return false;
+    }
+
+</script>
+
+
+
+<script type="text/javascript" language="javascript">
+            function getdialog(){
+                var dialogOpts = {
+                    autoOpen:true,
+                    modal:true,
+                    position: ["center", "middle"],
+                    // height:450,
+                    // width:550,
+                    title:'Touch  the x to close' ,
+                    closeOnEscape:true,
+                    show: true,
+                    hide: true,
+                    bgiframe: true
+                };
+                $("#myDialog").dialog(dialogOpts);
+            }
+
+</script>
+
+
+
+{%endblock%}

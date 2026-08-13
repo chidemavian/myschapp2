@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+</head>
+<body>
+
+
+
+<div> Grading for  <span style="color:red">{{school.company.name}} ({{subsection}} Section) </span></div><div> Click  <a href="">here</a> to add</div>
+
+<table style="margin-top:01%;margin-bottom:03%;font-size:1em;text-align:center" width="100%" class="table  table-bordered" id="dataTables-example">
+
+    <tr style="font-weight:bold">
+        <td>S/N</td>
+        <td>Grade</td>
+        <td>Remarks</td>
+
+    </tr>
+
+     {% for v in grading %}         
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td> {{v.grade}} </td>
+            <td><a href="#" onClick= "mydept({{ v.remarks }})"> {{v.remarks}}</a></td>
+        </tr>        
+    {% endfor %}
+
+
+</table>
+
+  
+
+
+<div id="myDialog" title="Sections Dialog Box"></div>
+
+<script type="text/javascript" >
+            $(document).ready(function() {
+                $("#myDialog").hide();
+            });
+</script>
+<script >
+    function mydept(vid){
+        var state = vid + ":" + '{{branch_code}}' + ":" + '{{bsubsection}}'+ ":" + '{{section_code}}' ;
+         alert(state)
+        var url = "/platformadmin/onboarding/client/dept/popdepartment/";
+        var i = 0;
+        var data='userid='+state;
+        $.ajax({
+            type:"POST",
+            url:url,
+            data:data,
+            success:function(html) {
+                //$("#myDialog").show();
+                $("#myDialog").html(html);
+                // get_ca_dialog();
+            }
+        });
+        return false;
+    }
+
+</script>
+
+
+
+
+<script type="text/javascript" language="javascript">
+    function get_ca_dialog(){
+        var dialogOpts = {
+            autoOpen:true,
+            // modal:true,
+            // position: ["center", "middle"],
+            title:"Touch  the x to close" ,
+            closeOnEscape:true,
+            show: true,
+            // hide: true,
+            bgiframe: true
+        };
+        $("#myDialog").dialog(dialogOpts);
+    }
+
+</script>
+
+</body>
+
+</html>

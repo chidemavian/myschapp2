@@ -1,0 +1,213 @@
+{% extends "sysadmin/base.htm" %}
+{%block head %}
+    {%block title %}{%endblock%}
+{%endblock %}
+{%block content%}
+    <!-- <div align ="center" style = "width:100%;heigth:10%;background:black;color:white;font-size:18px"> CONTROL PANEL</div>-->
+    <div >
+        <div  style="background-color:#ccccc0;width:100%; font-size:1em;text-align:center;">AUTO COMMENT TABLE  </div>
+
+
+    <table style="margin-top:0%;margin-bottom:0.4%;font-size:0.8em" width="100%" class="table  table-bordered" id="dataTables-example">
+    <tr style="text-align:center;">
+      <td style="background:blue">
+          <a href="/controllers/comauto/"  style="color:white">Set up</a>
+      </td>
+
+      <td  >
+          <a href="/controllers/autorun/"  style="color:red">Run</a>
+      </td>      
+    </tr>
+</table>       
+
+       <div  style="color:red;font-family:verdana;font-size:13px;text-decoration:blink;background-color:#ffffff;text-align:center;" > {{varerr}}</div>
+
+
+
+
+
+           <form action="" method="POST">
+
+
+    <table style="margin-top:0%;margin-bottom:0.4%;font-size:0.8em" width="100%" class="table  table-bordered" id="dataTables-example">
+        <tr>
+
+              <td style='font-weight:bolld'>Section </td>
+                <td> 
+                          <select name="subsection" id="id_subsection" required >
+                              {% for subsection in subsection %}
+                                  <option value="{{subsection}}">{{subsection}}</option>
+                              {% endfor %}
+
+                         </select>
+                </td>
+            </tr>
+
+        <tr>
+
+              <td style='font-weight:bolld'>Range </td>
+                <td> 
+                          <select name="range" id="id_range" required >
+                              {% for range in range %}
+                                  <option value="{{range}}">{{range}}</option>
+                              {% endfor %}
+
+                         </select>
+                </td>
+        </tr>
+</table>
+
+
+
+
+        
+        
+            <td colspan="20"><div class="ca_box"></div></td>
+
+        
+</form>
+
+
+
+
+    <div id="myDialog" title="Edit Teacher"></div>
+
+
+    <script language="javascript" type="text/javascript">
+        function disable(f)
+        {
+            var button = f.elements['submit'];
+            button.value = 'Processing';
+            button.disabled = 'true';
+            return true;
+        }
+    </script>
+
+
+
+
+<div id="depo"></div> 
+
+
+    <script type="text/javascript" >
+        $(document).ready(function() {
+
+            $("#id_subsection").change(function () {
+                range();
+            });
+            range();
+        });
+    </script>
+
+
+
+    <script type="text/javascript" language="javascript">
+        function range(){
+            var state = $("#id_subsection").val() ;
+            var url = "/controllers/comauto/range/"; 
+            var i = 0;
+            var data='userid='+state;
+            $.ajax({
+                type:"POST",
+                url:url,
+                data:data,
+                success:function(html) {
+                    $(".ca_box").show();
+                    $(".ca_box").html(html);
+
+                }
+            });
+            return false;
+        }
+    </script>  
+
+
+<script type="text/javascript" language="javascript">
+    function addcom(){
+
+        var state = $("#id_subsection").val();
+        // alert(state);
+        var url = "/controllers/comauto/popato/";
+        var i = 0;
+        var data='userid='+state;
+        $.ajax({
+            type:"POST",
+            url:url,
+            data:data,
+            success:function(html) {
+                $("#depo").html(html);
+                getchan();
+            }
+        });
+        return false;
+    }
+
+</script>
+
+
+
+<script type="text/javascript" language="javascript">
+    function getchan(){
+        var diachange = {
+            autoOpen:true,
+            // appendTo:"body1",
+            // modal:true,
+            // position: ["center", "middle"],
+            height:'auto',
+            width:'auto',
+            title:'Touch this box to close' ,
+            closeOnEscape:true,
+            show: true,
+            // hide: true,
+            bgiframe: true
+        };
+        $("#depo").dialog(diachange);
+    }
+
+</script>
+
+
+
+    <script type="text/javascript" language="javascript">
+        function getdialogtry(vid){
+            //alert(vid);
+            var state = vid;
+            var url = "/controllers/getcommm/";
+            var i = 0;
+            var data='userid='+state;
+            $.ajax({
+                type:"POST",
+                url:url,
+                data:data,
+                success:function(html) {
+                    //$("#myDialog").show();
+                    $("#myDialog").html(html);
+                    getdialog();
+                }
+            });
+            return false;
+        }
+
+    </script>
+    <script type="text/javascript" language="javascript">
+        function getdialog(){
+            var dialogOpts = {
+                autoOpen:true,
+                modal:true,
+                position: ["center", "middle"],
+                height:'auto',
+                width:'auto',
+                title:'Delete Class Teacher' ,
+                closeOnEscape:true,
+                show: true,
+                hide: true,
+                bgiframe: true
+            };
+            $("#myDialog").dialog(dialogOpts);
+        }
+
+    </script>
+
+
+
+{%endblock%}

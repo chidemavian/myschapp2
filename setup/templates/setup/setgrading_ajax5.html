@@ -1,0 +1,41 @@
+
+
+
+
+
+
+<form action="/setup/grading/" method="post" onsubmit="disable(this)" >
+    {% csrf_token %}
+
+<div style="text-align:center;font-size:0.6em"> {{domain}} Grading System for {{subsection}}  section</div>
+<table style="margin-top:0%;margin-bottom:0.2%;font-size:0.8em;text-align:center" width="100%" class="table  table-bordered" id="dataTables-example">
+
+                    <tr style = "font-weight:bold">
+                        <td > Value</td>
+                        <td > Remarks </td>
+                    </tr>
+
+                    <tr style = "font-weight:bold">
+                        <td > <input name='vvalue' id='id_vvalue' type='text' size='3' required>  
+                
+                        <td > <input name='remark' type='text' size='15' required> </td>
+                    </tr>
+     
+</table>
+<table style="margin-top:2%;margin-bottom:2%;font-size:0.9em" width="100%" class="table  table-bordered" id="dataTables-example">
+           <div class="card-footer">
+            <td >
+              <input class="btn btn-lg btn-success btn-block" name="submit" type= "submit" value="Save">
+            </td>
+          </div>
+
+</table>
+
+
+     <input type= 'hidden' name='domain' id= 'id_dom' value ='{{domain}}'>
+<input type= 'hidden' name='subsection' id='id_subsec' value ='{{subsection}}'>
+<input type= 'hidden' name='section' id='id_sec' value ='{{section}}'>
+</table>
+
+
+</form>

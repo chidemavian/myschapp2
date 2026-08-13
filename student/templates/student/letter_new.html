@@ -1,0 +1,123 @@
+
+{% extends 'student/base.htm' %}
+{% block sectionTitle %}{% endblock %}
+{% block content %}
+
+
+
+
+
+     <input name="submitprint" type= "submit" value="Print Report" onclick = "openrecprint();">
+
+    <div class="printable">
+    {% for k in st %}
+
+ 
+   <table style="margin-top:5%;margin-bottom:0.5%;font-size:0.7em;border:0.001em solid black" width="100%" class="table  table-bordered table" id="dataTables-example">
+    <tr > 
+      <td style='border:0px solid black'>
+          <img style="width: 10em; height: 10em;" src="/media/{{company.company.logo_coloured }}" alt="{{ k.studentinfo.fullname }}">
+      </td>
+    
+            <td  style="border:0px solid black">
+
+            <table >
+              <span style="letter-spacing:0.02em;border:0em solid black;font-weight:bold;text-transform: capitalize;font-family:verdana;font-size:2.5em;">{{company.company.name }} </span>
+            </table> 
+
+            <table style="font-weight:bold;margin-top:-0%;margin-bottom:0%">
+                <span style="letter-spacing:0.8em;font-size:1.2em;background-color:red;color:white">GOVERNMENT APPROVED </span>
+            </table>
+
+        <table style="margin-top:-1%;margin-bottom:0%">
+            <span  style="font-weight:bold;letter-spacing:1em;font-size:0.8em">WAEC & NECO ACCREDITED</span> 
+        </table>
+    </td>
+        <td style='border:0px solid black;text-align: right;'>
+          <img style="width: 10em; height: 10em;" src="/media/{{k.studentinfo.student.studentpicture }}" alt="{{ k.studentinfo.fullname  }}">
+      </td>
+    
+    </tr>
+</table>
+
+
+ <table style="margin-top:1.6%;margin-bottom:1.2%; text-size:2.2em" width="100%" class="table  table-bordered table-hover" id="dataTables-example">
+{{date}}
+</table>
+
+ <table style="margin-top:0.4%;margin-bottom:0%; text-size:2.2em" width="100%" class="table  table-bordered table-hover" id="dataTables-example">
+<tr>
+
+Dear Mr & Mrs <span style="font-weight:bold;text-transform: capitalize;">{{k.student.student.surname}}</span>,
+</tr>
+
+</table>
+
+ <table style="margin-top:0.5%;margin-bottom:0.4%;justify:block; fontt-size:2.2em" width="100%" class="table  table-bordered table-hover" id="dataTables-example">
+<tr>
+	I am writing to welcome you to our college as well as officially inform you about our procedure for diseminating examinaton results.
+</tr>
+
+</table>
+
+ <table style="margin-top:-2%;margin-bottom:0%; text-size:2.2em" width="100%" class="table  table-bordered table-hover" id="dataTables-example">
+<tr>
+
+ As you may have already known, our results are only available online and you will be needing the following details to check <span style='font-weight:bold;text-transform: capitalize'> {{ k.student.student.surname}} {{ k.student.student.firstname}}  {{ k.student.student.othername}}</span> 's result 
+
+</tr>
+</table>
+
+ <table style="margin-top:0%;margin-bottom:1%; text-size:2.2em" width="100%" class="table  table-bordered table-hover" id="dataTables-example">
+<br>
+
+ <span style='font-weight:bold'>Username:</span> {{k.student.student.admissionno}}
+ <br>
+ <span style='font-weight:bold'>Password:</span>  {{k.student.student.surname}}
+ <br>
+ <span style='font-weight:bold'>Portal: </span>  <a href="{{link}}"><span style="font-size:1.2em"> {{link}}</span></a>
+ <br>
+
+</table>
+ 
+
+ <table style="margin-top:0.7%;margin-bottom:1%; text-size:2.2em" width="100%" class="table  table-bordered table-hover" id="dataTables-example">
+Using your favourite browser, kindly visit the web address above and key in the details provided in the appropriate boxes.
+ it is our hope that you find our learning environment inspiring enough for {{k.gender}}.
+</table>
+
+
+ <table style="margin-top:1%;margin-bottom:1%; text-size:2.2em" width="100%" class="table  table-bordered table-hover" id="dataTables-example">
+Signed,
+<br>
+Mgt
+<br>
+</table>
+
+
+{% endfor %}
+
+</div>
+
+
+
+
+
+<!--  -->
+
+    </div>
+
+<script language="javascript" type="text/javascript">
+        function openrecprint()
+        {
+            //alert("welcome");
+            $( ".printable" ).print();
+        }
+</script>
+{% endblock %}
+
+
+
+
+
+

@@ -1,0 +1,136 @@
+{% extends 'reportsheet/base_cl.htm' %}
+{%block head %}
+    {%block title %}SchApp{%endblock%}
+{%endblock %}
+{%block content%}
+
+
+            <div class="row">
+                <div class="col-lg-12">
+              <h1 class="page-header"><i class="fa fa-edit fa-1x"></i> Subject Scores</h1>
+                </div>
+                <!-- /.col-lg-12 -->
+            </div>
+
+      <table width="100%" class="table  table-bordered " id="dataTables-example">
+            <tr>
+                <td>Session</td>
+                <td> {{session }}</td>
+            </tr>
+
+            <tr>
+                <td style='font-weight: bold;'>Subject</td>
+                <td><span style='color:blue'>{{subject}}</span></td>
+            </tr>
+            <tr>
+                <td style='font-weight: bold;'>Assessment type</td>
+                <td><span style='color:blue'>{{rep}} Reportsheet</span></td>
+            </tr>
+            <tr><td style='font-weight: bold;'>Term</td>
+                <td><span style='color:blue'>{{term}} Term</span></td>
+            </tr>
+            <tr>
+                <td style='font-weight: bold;'>Classroom</td>
+                <td><span style='color:blue'>{{klass}}{{arm}}</span></td>
+            </tr>
+                    
+                </table>
+
+
+ <table width="100%" class="table  table-bordered table-hover" id="dataTables-example">
+        <!-- <table style="width:100%;background-color:white;border-collapse:collapse;"> -->
+            <thead style="font-weight:bold;text-align:center" >
+            <tr>
+                <td >S/N</td>
+                <!-- <td >Admission No</td> -->
+                <td >Name</td>
+                <td >Mid Term Scores</td>
+                <td >End Term Scores</td>
+            </tr>
+            </thead>
+            <tbody>
+            {% for student in data %}
+                                <tr style="font-weight:bod;text-align:center">
+                                    <td >{{ forloop.counter }}.</td>
+
+                                   <td title = "enter {{ student.subject }} score for {{student.name.academic_rec.student.surname}}">
+                                    <a href="#" onClick= "getdialogtry1({{ student.name.id  }})">
+
+                                    {{ student.name.academic_rec.student.surname }} {{ student.name.academic_rec.student.firstname }} {{ student.name.academic_rec.student.othername }} 
+
+                                </a>
+                                    </td>
+                                    <td>{{ student.name.mid_term_score }}</td>
+
+                    <td>
+                      <table style="margin-top:0.8%;margin-bottom:02%;font-size:0.8em" class="table  table-bordered" id="dataTables-example">
+                          {% for row in student.details %}
+                          <tr>
+                            <td style="font-weight: bold;">{{ row.assessmentE }}</td>
+                            <td>{{ row.scoreE }}</td>
+                          </tr>
+                            {% endfor %}
+                      </table>
+                    </td>
+
+
+                                </tr>
+            {% endfor %}
+            </tbody>
+             <tr><a href = "/reportsheet/enterca/" style = " color:blue">next</a></tr>
+</table>
+
+    <div id="myDialog" title="Enter Assessment Score"></div>
+
+  
+<script type="text/javascript" >
+            $(document).ready(function() {
+                $("#myDialog").hide();
+            });
+</script>
+
+<script >
+    function getdialogtry1(vid){
+        var state = vid +':'+ '{{rep}}' +':'+ '{{klass}}';
+        // alert(state)
+        var url = "/reportsheet/getsubjectscore1/";
+        var i = 0;
+        var data='userid='+state;
+        $.ajax({
+            type:"POST",
+            url:url,
+            data:data,
+            success:function(html) {
+                //$("#myDialog").show();
+                $("#myDialog").html(html);
+                getdialog();
+            }
+        });
+        return false;
+    }
+
+</script>
+
+
+
+    <script type="text/javascript" language="javascript">
+        function getdialog(){
+            var dialogOpts = {
+                autoOpen:true,
+                modal:true,
+                position: ["center", "middle"],
+                // height:auto,
+                // width:auto,
+                closeOnEscape:true,
+                show: true,
+                hide: true,
+                bgiframe: true
+            };
+            $("#myDialog").dialog(dialogOpts);
+        }
+
+    </script>
+
+
+
+{%endblock%}

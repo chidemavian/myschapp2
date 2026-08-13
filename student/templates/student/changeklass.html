@@ -1,0 +1,193 @@
+{% extends 'student/base.htm' %}
+{% block content %}
+
+
+
+
+
+    
+
+    <table width="100%" class="table  table-bordered table-hover" id="dataTables-example">
+        <tr>
+            <td><label >Session</label></td>
+            <td><input type="text" readonly='readonly' id='id_sessions' name="sessions" value="{{session}}"></td>
+
+        </tr>
+ 
+            <tr >
+             <td><label for="id_card">Classroom</label></td>
+                <td> 
+                          <select name="klass" id="id_klass" required >
+
+                         </select>
+
+
+                        <select name="arm" id="id_arm" required >
+
+                         </select>
+                </td>
+
+            </tr>
+</table>
+
+
+
+        
+        
+            <td colspan="20"><div class="ca_box"></div></td>
+
+        
+
+
+
+    
+<script language="javascript" type="text/javascript">
+        function openrecprint()
+        {
+            //alert("welcome");
+            $( ".printable" ).print();
+        }
+</script>
+
+
+
+    <script>
+    $(document).ready(function() {
+        var pickerOpts = {
+            //appendText: "mm/dd/yy",
+            //defaultDate: "+5",
+            showOtherMonths: true,
+            changeMonth: true,
+            changeYear: true,
+            dateFormat:"yy-mm-dd"
+            //showButtonPanel: true
+            // showOn: "button"
+        };
+        $("#id_birth_date").datepicker(pickerOpts);
+        //$("#id_dateofresum").datepicker(pickerOpts);
+        $("#id_sessions").focus();
+        //$("id_birth_date").attr('disable','True');
+
+        // subclass()
+        loadclasslist()
+
+    });
+    </script>
+
+
+    <script type="text/javascript" >
+        $(document).ready(function() {
+            $("#id_klass").change(function () {
+                getarm();
+            });
+
+            $("#id_arm").change(function () {
+                autopost2();
+            });
+        });
+    </script>
+
+
+
+    <script type="text/javascript" language="javascript">
+        function loadclasslist(){
+            var state = $("#id_sessions").val();
+            // alert(state);
+            var url = "/admissions/register/loadklass/";
+            var i = 0;
+            var data='userid='+state;
+            $("#id_klass").val('');   
+            $("#id_klass").html('');
+            if (state != undefined){
+                $.ajax({
+                    type: "POST",
+                    url: url,
+                    data:data,
+                    success: function(data){
+                        var options = '';
+                        for (i=0; i<data.length; i++){
+                            options += '<option value="' + data[i] +'">' + data[i] + '</option>'
+                        }
+                        $("#id_klass").append(options);
+                        getarm();
+
+                    }
+                })
+            }
+        }
+
+    </script>
+
+
+    <script type="text/javascript" language="javascript">
+        function getarm(){
+            var state = $("#id_klass").val() ; // i need session to determine my class
+            // alert(state);
+            var url = "/admissions/register/loadarm/";
+            var i = 0;
+            var data='userid='+state;
+            $("#id_arm").val('');   
+            $("#id_arm").html('');
+            if (state != undefined){
+                $.ajax({
+                    type: "POST",
+                    url: url,
+                    data:data,
+                    success: function(data){
+                        var options = '';
+                        for (i=0; i<data.length; i++){
+                            options += '<option value="' + data[i] +'">' + data[i] + '</option>'
+                        }
+                        $("#id_arm").append(options);
+                        autopost2();
+
+                    }
+                })
+            }
+        }
+
+    </script>
+
+
+
+ 
+    <script type="text/javascript" language="javascript">
+        function autopost2(){
+            var state = $("#id_sessions").val() + ':'+ $("#id_klass").val()+':'+ $("#id_arm").val();
+            // alert(state);
+
+            var url = "/admissions/getstudent/";
+            var i = 0;
+            var data='userid='+state;
+            $.ajax({
+                type:"POST",
+                url:url,
+                data:data,
+                success:function(html) {
+                    $(".ca_box").show();
+                    $(".ca_box").html(html);
+
+                }
+            });
+            return false;
+        }
+    </script>
+
+    <script language="javascript" type="text/javascript">
+        function disable(f)
+        {
+            var button = f.elements['submit'];
+            button.value = 'Processing';
+            button.disabled = 'true';
+            return true;
+        }
+    </script>
+<!--
+<div style="width: 100%;">
+    <input type="button" value="Print">
+    <em style="text-decoration: infotext; ">Download report as <a href="/students/report/download?format=pdf">pdf</a>&nbsp;
+    or&nbsp;<a href="/students/report/download?format=xls">xls</a>&nbsp;(MS Excel format)</em>
+</div>
+-->
+
+{% endblock %}

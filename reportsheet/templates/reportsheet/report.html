@@ -1,0 +1,188 @@
+{% extends 'reportsheet/base_cl.htm' %}
+{% block sectionTitle %}{% endblock %}
+{% load humanize %}
+{% block content %}
+
+
+            <div class="row">
+                <div class="col-lg-12">
+              <h1 class="page-header"><i class="fa fa-edit fa-1x"></i> Summary Sheet</h1>
+                </div>
+                <!-- /.col-lg-12 -->
+            </div>
+     <table width="100%" class="table  table-bordered " id="dataTables-example">
+        <tr>
+            <td colspan="20" style="text-align:center;color:black;font-size:14px;background-color:#ccccc0">
+                 REPORT SHEET
+            </td>
+        </tr>
+
+
+<form action =""   method="POST" onsubmit="disable(this)">
+
+    {% csrf_token %}
+                <table width="100%" class="table  table-bordered " id="dataTables-example">
+        <tr>
+            <td><label >Session</label></td>
+            <td><input type="text" readonly='readonly' id='id_sessions' name="sessions" value="{{session}}"></td>
+
+        </tr>
+
+        <tr >
+             <td><label for="id_card">Classroom</label></td>
+                <td>
+                          <select name="klass" id="id_klass" required >
+
+                         </select>
+
+
+                        <select name="arm" id="id_arm" required >
+
+                         </select>
+                </td>
+
+            </tr>
+
+
+
+
+            <tr >
+             <td><label>Term</label></td>
+                <td>
+                          <select name="term" id="id_term" required >
+
+                            <option value="First">First</option>
+                            <option value="Second">Second</option>
+                            <option value="Third">Third</option>
+
+                         </select>
+                </td>
+            </tr>
+
+
+                </table>
+
+
+
+
+
+        <table width="100%" class="table  table-bordered " id="dataTables-example">
+            <tr style="text-align:center;">
+            <td><input name="submit" type= "submit" value=" View Summary Sheet " ></td>
+            </tr>
+        </table>
+                </form>
+
+
+
+    <script>
+        $(document).ready(function() {
+            var pickerOpts = {
+                //appendText: "mm/dd/yy",
+                //defaultDate: "+5",
+                showOtherMonths: true,
+                changeMonth: true,
+                changeYear: true,
+                dateFormat:"yy-mm-dd"
+                //showButtonPanel: true
+                // showOn: "button"
+            };
+            getclass();
+
+        });
+    </script>
+
+
+    <script type="text/javascript" >
+        $(document).ready(function() {
+            $("#id_klass").change(function () {
+                getarm();
+            });
+
+            $("#id_arm").change(function () {
+                getsubgrp();
+            });
+        });
+    </script>
+
+
+
+    <script type="text/javascript" language="javascript">
+        function getclass(){
+            var state = $("#id_sessions").val() ;
+            //alert(state);
+            var url = "/reportsheet/homeroomrpeport/";
+            var i = 0;
+            var data='userid='+state;
+            $("#id_klass").val('');
+            $("#id_klass").html('');
+            if (state != undefined){
+                $.ajax({
+                    type: "POST",
+                    url: url,
+                    data:data,
+                    success: function(data){
+                        var options = '';
+                        for (i=0; i<data.length; i++){
+                            options += '<option value="' + data[i] +'">' + data[i] + '</option>'
+                        }
+                        $("#id_klass").append(options);
+                        getarm();
+                    }
+                })
+            }
+        }
+
+    </script>
+    <script type="text/javascript" language="javascript">
+        function getarm(){
+            var state = $("#id_klass").val() ;
+            //alert(state);
+            var url = "/reportsheet/getarmaff/";
+            var i = 0;
+            var data='userid='+state;
+            $("#id_arm").val('');
+            $("#id_arm").html('');
+            if (state != undefined){
+                $.ajax({
+                    type: "POST",
+                    url: url,
+                    data:data,
+                    success: function(data){
+                        var options = '';
+                        for (i=0; i<data.length; i++){
+                            options += '<option value="' + data[i] +'">' + data[i] + '</option>'
+                        }
+                        $("#id_arm").append(options);
+                    }
+                })
+            }
+        }
+
+    </script>
+
+
+
+
+    <script language="javascript" type="text/javascript">
+        function disable(f)
+        {
+            var button = f.elements['submit'];
+            button.value = 'Processing';
+            button.disabled = 'true';
+            return true;
+        }
+    </script>
+
+
+
+    <script language="javascript" type="text/javascript">
+        function openrecprint()
+        {
+            //alert("welcome");
+            $( ".printable" ).print();
+        }
+    </script>
+
+{% endblock %}
+

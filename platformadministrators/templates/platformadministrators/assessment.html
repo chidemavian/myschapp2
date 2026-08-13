@@ -1,0 +1,79 @@
+{% extends 'platformadministrators/administrators_base.html' %}
+{% block content %}
+
+<table style="margin-top:2%;margin-bottom:2%;font-size:0.9em" width="100%" class="table  table-bordered" id="dataTables-example">
+             <tr >
+              <td><label for="id_month">Client</label></td>
+                 <td> 
+                           <select name="client" id="id_client" required>
+                            <option value = '-----'>-----</option>
+                               {% for pincode in data %}                              
+                                   <option value="{{pincode.school_code}}">{{pincode.name}}</option>
+                               {% endfor %}
+                          </select>
+                 </td>
+             </tr>
+
+
+</table>
+
+
+
+        <tr>
+
+            <td >
+                <div class="boxassess"></div>
+            </td>
+
+        </tr>
+
+
+
+    <script>
+        $(document).ready(function() {
+            var pickerOpts = {
+                //appendText: "mm/dd/yy",
+                //defaultDate: "+5",
+                showOtherMonths: true,
+                changeMonth: true,
+                changeYear: true,
+                dateFormat:"yy-mm-dd"
+            };
+
+            findclient();
+        });
+    </script>
+
+
+  <script type="text/javascript" >
+        $(document).ready(function() {            
+
+            $("#id_client").change(function () {
+                findclient();
+            });   
+        });
+    </script>
+
+        <script type="text/javascript" language="javascript">
+        function findclient(){
+            var state =  $("#id_client").val();
+            // alert(state)
+
+            var url = "/platformadmin/onboarding/client/assessmet/asesajax/";
+            var i = 0;
+            var data='userid='+state;
+            $.ajax({
+                type:"POST",
+                url:url,
+                data:data,
+                success:function(html) {
+                    $(".boxassess").show();
+                    $(".boxassess").html(html);
+
+                }
+            });
+            return false;
+        }
+    </script>
+    
+{% endblock %}

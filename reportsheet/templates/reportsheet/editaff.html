@@ -1,0 +1,127 @@
+<html>
+<head>
+    <title> {% block title %}{% endblock %}</title>
+    <meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+
+
+
+
+
+    <script language="javascript" type="text/javascript">
+        function disable(f)
+        {
+            var button = f.elements['submit'];
+            button.value = 'Processing';
+            button.disabled = 'true';
+            return true;
+        }
+    </script>
+</head>
+<body>
+
+
+<form action="/reportsheet/editaffective/{{ getdetails.id }}/" method="post" onsubmit="disable(this)">
+    {% csrf_token %}
+
+         <table style="margin-top:0.8%;margin-bottom:0%;font-size:0.6em" class="table  table-bordered" id="dataTables-example">
+
+                        <td style="text-align: center;">
+                            <img style="width: 5em; height: 4em"src="/media/{{ getdetails.academic_rec.student.studentpicture  }} " alt="{{ k.studentinfo.fullname  }}">
+                        </td>
+    </table>
+
+
+            <table style="margin-top:0.8%;margin-bottom:0%;font-size:0.6em" class="table  table-bordered" id="dataTables-example">
+                    <tr>
+                        <td style="color:blue;">
+                            Session
+                        </td>
+                        <td>
+                            {{ getdetails.academic_rec.student.admitted_session}}
+                        </td>
+                    </tr>
+                    <tr>
+
+                        <td style="color:blue;">
+                            Term
+                        </td>
+                        <td>
+                            {{getdetails.academic_rec.term}}
+                        </td>
+                        
+
+                    </tr>
+                    <tr>
+                        <td style="color:blue;">
+                            Adm. No
+                        </td>
+                        <td>
+                            {{ getdetails.academic_rec.student.admissionno }}
+                        </td>
+
+
+                    </tr>
+                    <tr>
+                        <td style="color:blue;">
+                            Student Name
+                        </td>
+                        <td >
+                            {{ getdetails.academic_rec.student.surname }}  {{ getdetails.academic_rec.student.firstname }}
+                            {{ getdetails.academic_rec.student.othername }}
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td style="color:blue;">
+                            Classroom
+                        </td>
+                        <td>
+                            {{getdetails.academic_rec.admitted_class}} {{getdetails.academic_rec.admitted_arm}}
+                        </td>
+                        
+                    </tr>
+</table>
+
+         <table style="margin-top:0.8%;margin-bottom:0%;font-size:0.6em;width: 0.9em;" class="table  table-bordered" id="dataTables-example">
+  <!-- Header row for numbers -->
+  <div style="display: flex; align-items: center; gap: 0.1rem; margin-bottom: 0.5rem; font-weight: bold;">
+    
+    <div style="width: 100px;"></div> <!-- empty space to align with key labels -->
+    {% for i in "54321" %}
+      <div style="width: 40px; text-align: center;font-size:0.6em ">{{ i }}</div>
+    {% endfor %}
+  </div>
+
+  <!-- Rows for each key -->
+  {% for key, value in affective_data.items %}
+    <div style="display: flex; align-items: center; gap: 0.1rem; margin-bottom: 1rem;">
+
+      <div style="width: 100px; font-weight: bold;font-size: 0.6em">{{ key|capfirst }}</div>
+      {% for i in "54321" %}
+        <div style="width: 40px; text-align: center;">
+          <input 
+            required 
+            type="radio" 
+            name="{{ key }}" 
+            value="{{ i }}" 
+            {% if value == i|add:"0" %}checked{% endif %}
+            style="accent-color: #007bff; transform: scale(1.2); cursor: pointer;"
+          >
+        </div>
+      {% endfor %}
+    </div>
+  {% endfor %}
+
+         <table style="margin-top:0.8%;margin-bottom:0%;font-size:0.6em" class="table  table-bordered" id="dataTables-example">
+                    <tr>
+                        <td style="text-align:center;"><input type="submit" value=":: Submit Affective ::" name ="submit"></td>
+                    </tr>
+                </table>
+</table>
+</form>
+
+</table>
+</body>
+</html>

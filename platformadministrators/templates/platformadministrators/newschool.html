@@ -1,0 +1,68 @@
+
+{% extends 'platformadministrators/administrators_base.html' %}
+
+
+{% block content %}
+
+
+
+
+<form action = "" method='post'  enctype="multipart/form-data" onsubmit="disable(this)"
+ >
+ {% csrf_token %}
+   <table style="margin-top:01%;margin-bottom:0%;font-size:0.8em;text-align:left" width="100%" class="table  table-bordered" id="dataTables-example">
+
+    <tr >
+      <td >Name</td>
+
+      <td> <input type='text' id='id_school' size='60' name ='school' required></td>
+    </tr>
+    <tr>
+      <td>website</td>
+      <td><input type='text' name ='website'></td>
+    </tr>
+    <tr>
+      <td>Reg Code</td>
+      <td><input type='text' name ='abbr' required></td>
+    </tr>
+
+    <tr>
+      <td>School Logo (Coloured)</td>
+      <td><input type ='file'name ='colour'></td>      
+    </tr>
+    <tr>
+      <td>School Logo (Grey)</td>
+      <td><input type ='file' name ='grey'></td>      
+    </tr>
+
+</table>
+
+   <table style="margin-top:01%;margin-bottom:0%;font-size:0.8em;text-align:center" width="100%" class="table  table-bordered" id="dataTables-example">
+
+    <tr>
+      <td><input name = 'reason' type='radio' value='Educational' required ><label>Educational</label></td>
+      <td><input name = 'reason' type='radio' value='Religious' required><label>Religious</label></td>
+    </tr>
+
+  </table>
+
+   <table style="margin-top:01%;margin-bottom:0%;font-size:0.8em;text-align:center" width="100%" class="table  table-bordered" id="dataTables-example">
+
+        <td style="text-align: center">
+          <input type="submit" value=":: Save ::" name="submit">
+        </td>
+      
+   </table>
+
+</form>
+
+   <script type="text/javascript" >
+        $(document).ready(function() {
+
+            $("#id_school").focus();
+  
+        });
+    </script>
+
+
+{% endblock %}

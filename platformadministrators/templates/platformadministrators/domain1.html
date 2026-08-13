@@ -1,0 +1,115 @@
+
+
+
+<div>Which of these attributes would  <span style="color:red">{{school}} {{address}} </span> like to measure in a student </div>
+
+
+
+
+
+<form  action="" method="POST" onsubmit="disable(this)">
+{% csrf_token %}
+
+<table style="margin-top:01%;margin-bottom:03%;font-size:1em;text-align:center" width="100%" class="table  table-bordered" id="dataTables-example">
+<tr style="font-weight:bold">
+  <td>Max score</td>
+  <td><input name='affmaxscore' type='text' size='5' required value='{{max_score}}'></td>
+
+</tr>
+
+</table>
+
+<table style="margin-top:01%;margin-bottom:03%;font-size:1em;text-align:center" width="100%" class="table  table-bordered" id="dataTables-example">
+
+                <tr style="font-weight:bold">
+                  <td>S/N</td>
+                  <td>Attributes</td>
+                  <td>Select</td>
+                </tr>
+
+      {% for j in ddd %}
+
+      <tr>
+
+        <td>{{forloop.counter}}</td>
+        <td>{{j.sec.affective}}</td>
+            <td>
+                <!-- <input name = "value_{{j.affective_code}}"  type='checkbox' {{sec}} > -->
+                <input name = "selected_items" type='checkbox' value = "{{j.sec.affective_code}}"  {{j.selected}} >
+            </td>
+            
+
+      </tr>
+            {% endfor %}
+
+  </table>
+
+
+ <table style="margin-top:0%;margin-bottom:0%" class="table  table-bordered table-hover" id="dataTables-example">
+    
+                <td style="text-align:center">
+                    <button type='submit'>update</button>
+
+                    <!-- <input  align='center' type="submit" value=" Update " name="submit"> -->
+                </td>
+        
+</table>
+
+<input type="hidden" name="branch_code" size="5" value="{{branch_code }}">
+<input type="hidden" name="section_code" size="5" value="{{ section_code}}">
+<input type="hidden" name="domain" size="5" value="{{domain }}">
+<input type="hidden" name="secondca" size="5" value="{{ d}}">
+<input type="hidden" name="secondca" size="5" value="{{s }}">
+<input type="hidden" name="secondca" size="5" value="{{ ss}}">
+
+
+
+
+</form >
+
+
+<div id="myDialog" title="Sections Dialog Box"></div>
+
+<script type="text/javascript" >
+            $(document).ready(function() {
+                $("#myDialog").hide();
+            });
+</script>
+<script >
+    function appselect(vid){
+        var state = vid + ":" + '{{branch_code}}' + ":" + '{{section}}';
+         // alert(state)
+        var url = "/platformadmin/onboarding/client/select/popapp/";
+        var i = 0;
+        var data='userid='+state;
+        $.ajax({
+            type:"POST",
+            url:url,
+            data:data,
+            success:function(html) {
+                //$("#myDialog").show();
+                $("#myDialog").html(html);
+                get_ca_dialog();
+            }
+        });
+        return false;
+    }
+
+</script>
+
+<script type="text/javascript" language="javascript">
+    function get_ca_dialog(){
+        var dialogOpts = {
+            autoOpen:true,
+            // modal:true,
+            // position: ["center", "middle"],
+            title:"Touch  the x to close" ,
+            closeOnEscape:true,
+            show: true,
+            // hide: true,
+            bgiframe: true
+        };
+        $("#myDialog").dialog(dialogOpts);
+    }
+
+</script>
